@@ -79,7 +79,7 @@
 <label class="mn-c"><input type="checkbox" id="mn-prep" checked> 5 min de préparation avant le début</label>
 <label class="mn-c"><input type="checkbox" id="mn-son" checked> Sifflet</label>
 <div class="mn-disp idle" id="mn-disp" role="timer" aria-live="off"><div class="mn-ph" id="mn-ph">Prêt</div><div class="mn-t" id="mn-t">30:00</div><div class="mn-i" id="mn-i"></div></div>
-<div class="mn-btns"><button type="button" class="btn" id="mn-go">Démarrer</button><button type="button" class="btn" id="mn-next" hidden>Coup suivant</button><button type="button" class="btn sec" id="mn-stop">Arrêt temporaire</button><button type="button" class="btn sec" id="mn-raz">Remettre à zéro</button><button type="button" class="btn sec" id="mn-fs">Plein écran</button></div>
+<div class="mn-btns"><button type="button" class="btn" id="mn-go">Démarrer</button><button type="button" class="btn sec" id="mn-pause" disabled>Pause</button><button type="button" class="btn" id="mn-next" hidden>Coup suivant</button><button type="button" class="btn sec" id="mn-stop">■ Cessez le tir</button><button type="button" class="btn sec" id="mn-raz">Remettre à zéro</button><button type="button" class="btn sec" id="mn-fs">Plein écran</button></div>
 <p class="note" id="mn-aide"></p>
 </div>
 </section>
@@ -93,6 +93,8 @@
 <script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
 </footer>
 
+<script src="js/timer-commun.js?v=1"></script>
+<script>MTS_TIMER.init({ecran:'#mn-disp',temps:'#mn-t',cmd:'#mn-ph',boutons:'.mn-btns',attr:'data-feu',etats:{b:'bleu',v:'vert',j:'jaune',r:'rouge'},plein:'#mn-fs',roles:{go:'#mn-go',pause:'#mn-pause',suite:'#mn-next',zero:'#mn-raz',stop:'#mn-stop'}});</script>
 <script src="js/share.js?v=20261217mlaic1"></script>
 <script src="js/nav.js?v=20261222mlaic3" defer></script>
 <script src="js/search.js?v=20261217mlaic1" data-base=""></script>
@@ -117,29 +119,30 @@ lr10:{t:3600,lab:'10 coups comptés',aide:'Longue distance, 300 à 600 : 3 coups
 lr15:{t:5400,lab:'15 coups comptés',aide:'Longue distance, 900 et 1000 : 5 coups d’essai et 15 coups comptés en 1 h 30, 90 secondes par coup.'},
 lr90:{t:90,coup:true,lab:'Coup',aide:'Longue distance : 90 secondes par coup. Touchez « Coup suivant » après chaque coup ; un bip retentit si les 90 secondes sont écoulées.'}};
 function $(i){return document.getElementById(i);}
-var st={ph:'idle',left:0,tm:null,run:false,n:1};
+var st={ph:'idle',left:0,tm:null,run:false,n:1},pau=false;
 function cfg(){return P[$('mn-prog').value];}
 function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
 function show(){var c=cfg(),d=$('mn-disp');$('mn-t').textContent=fmt(st.left||(st.ph==='idle'?c.t:0));
 d.className='mn-disp '+(st.ph==='prep'?'prep':st.ph==='tir'?(st.run?(st.left<=300?'warn':''):'stop'):st.ph==='fin'?'fin':'idle');
-$('mn-ph').textContent=st.ph==='prep'?'Préparation':st.ph==='tir'?(st.run?'Commencez le tir':'Cessez le tir temporairement'):st.ph==='fin'?'Cessez le tir':'Prêt';
+d.setAttribute('data-feu',st.ph==='prep'?'b':st.ph==='tir'?(st.run?(st.left<=(c.coup?15:300)?'j':'v'):'r'):st.ph==='fin'?'r':'');$('mn-ph').textContent=st.ph==='prep'?'Préparation':st.ph==='tir'?(st.run?'Commencez le tir':'Cessez le tir temporairement'):st.ph==='fin'?'Cessez le tir':'Prêt';
 $('mn-i').textContent=st.ph==='tir'||st.ph==='fin'?(c.coup?c.lab+' '+st.n:c.lab):st.ph==='prep'?'Le tir commence à la fin du décompte':'';
 $('mn-go').textContent=st.ph==='tir'&&!st.run?'Reprendre le tir':st.run?'En cours':'Démarrer';$('mn-go').disabled=st.run;
-$('mn-stop').disabled=!(st.run&&st.ph==='tir');}
+$('mn-stop').disabled=!(st.run&&st.ph==='tir');$('mn-pause').disabled=!st.run;if(!st.run&&pau)pauser(false);}
 function son(t){if($('mn-son').checked)siffler(t);}
-var last=0;
-function tick(){var now=Date.now(),dt=(now-last)/1000;last=now;st.left-=dt;
-if(st.left<=0){if(st.ph==='prep'){st.ph='tir';st.left=cfg().t;son('deux');}else if(cfg().coup){st.ph='fin';st.left=0;st.run=false;clearInterval(st.tm);if($('mn-son').checked)bip();}else{st.ph='fin';st.left=0;st.run=false;clearInterval(st.tm);son('long');}}
+var last=0;function TC(n,a){try{if(window.MTS_TIMER)MTS_TIMER[n](a);}catch(e){}}
+function tick(){var now=Date.now(),dt=(now-last)/1000;last=now;if(pau)return;st.left-=dt;
+if(st.left<=0){if(st.ph==='prep'){st.ph='tir';st.left+=cfg().t;son('deux');}else if(cfg().coup){st.ph='fin';st.left=0;st.run=false;TC('marche',false);clearInterval(st.tm);if($('mn-son').checked)bip();}else{st.ph='fin';st.left=0;st.run=false;TC('marche',false);clearInterval(st.tm);son('long');}}
 show();}
 function go(){ac();if(st.ph==='idle'||st.ph==='fin'){if($('mn-prep').checked){st.ph='prep';st.left=300;}else{st.ph='tir';st.left=cfg().t;son('deux');}}
 else if(st.ph==='tir'&&!st.run){son('deux');}
-st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);show();}
+st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);TC('marche',true);TC('pause',false);show();}
+function pauser(on){pau=on;TC('pause',on);$('mn-pause').textContent=on?'Reprendre':'Pause';}
+$('mn-pause').onclick=function(){if(st.run)pauser(!pau);};
 $('mn-go').onclick=go;
-$('mn-stop').onclick=function(){if(!st.run)return;st.run=false;clearInterval(st.tm);son('serie');show();};
-$('mn-raz').onclick=function(){clearInterval(st.tm);st={ph:'idle',left:0,tm:null,run:false,n:1};show();};
-$('mn-next').onclick=function(){ac();st.n++;st.ph='tir';st.left=cfg().t;st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);show();};
+$('mn-stop').onclick=function(){if(!st.run)return;st.run=false;TC('marche',false);clearInterval(st.tm);son('serie');show();};
+$('mn-raz').onclick=function(){TC('marche',false);clearInterval(st.tm);st={ph:'idle',left:0,tm:null,run:false,n:1};show();};
+$('mn-next').onclick=function(){ac();st.n++;st.ph='tir';st.left=cfg().t;st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);TC('marche',true);TC('pause',false);show();};
 $('mn-prog').onchange=function(){$('mn-next').hidden=!cfg().coup;$('mn-prep').closest('label').hidden=!!cfg().coup;if(cfg().coup)$('mn-prep').checked=false;st.n=1;$('mn-aide').textContent=cfg().aide;if(!st.run&&st.ph!=='tir'){st.ph='idle';st.left=0;}show();};
-$('mn-fs').onclick=function(){var d=$('mn-disp');if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();};
 try{var q=new URLSearchParams(location.search).get('prog');if(q&&P[q])$('mn-prog').value=q;}catch(e){}
 $('mn-prog').onchange();show();
 })();
