@@ -28,7 +28,27 @@
     'carnet-de-match.html': ['Le carnet de match', 'outils.html'],
     'commandements.html': ['Les commandements', 'outils.html'],
     'videotheque.html': ['La vidéothèque', 'index.html'],
-    'securite.html': ['La sécurité', 'index.html']
+    'securite.html': ['La sécurité', 'index.html'],
+    'armes.html': ['Les armes', 'index.html'],
+    'chargement.html': ['Le chargement', 'index.html'],
+    'epreuve-cominazzo.html': ['Cominazzo', 'epreuves.html'],
+    'epreuve-kuchenreuter.html': ['Kuchenreuter', 'epreuves.html'],
+    'epreuve-colt.html': ['Colt', 'epreuves.html'],
+    'epreuve-mariette.html': ['Mariette', 'epreuves.html'],
+    'epreuve-tanzutsu.html': ['Tanzutsu', 'epreuves.html'],
+    'epreuve-miquelet.html': ['Miquelet', 'epreuves.html'],
+    'epreuve-tanegashima.html': ['Tanegashima', 'epreuves.html'],
+    'epreuve-hizadai.html': ['Hizadai', 'epreuves.html'],
+    'epreuve-vetterli.html': ['Vetterli', 'epreuves.html'],
+    'epreuve-pennsylvania.html': ['Pennsylvania', 'epreuves.html'],
+    'epreuve-lamarmora.html': ['Lamarmora', 'epreuves.html'],
+    'epreuve-donald-malson.html': ['Donald Malson', 'epreuves.html'],
+    'epreuve-maximilien.html': ['Maximilien', 'epreuves.html'],
+    'epreuve-minie.html': ['Minié', 'epreuves.html'],
+    'epreuve-whitworth.html': ['Whitworth', 'epreuves.html'],
+    'epreuve-walkyrie.html': ['Walkyrie', 'epreuves.html'],
+    'epreuve-manton.html': ['Manton', 'epreuves.html'],
+    'epreuve-lorenzoni.html': ['Lorenzoni', 'epreuves.html']
   };
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 

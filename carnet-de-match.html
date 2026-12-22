@@ -59,7 +59,7 @@
 .cm-pl button.x{background:#1e8e3e;border-color:#1e8e3e;color:#fff}.cm-pl button.o{background:#c4302b;border-color:#c4302b;color:#fff}
 .cm-res{margin:1rem 0;padding:.9rem 1rem;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
 .cm-res .big{font-family:"Barlow Condensed",system-ui;font-size:2.4rem;font-weight:700;color:var(--acc);line-height:1}
-.cm-res .warn{color:#b3261e;font-weight:600}.cm-msg{font-weight:600;color:var(--acc)}
+.cm-res .warn{color:#b3261e;font-weight:600}.cm-sync{font-size:.9rem;margin:.6rem 0 0}.cm-msg{font-weight:600;color:var(--acc)}
 #cm-hist table td:first-child{white-space:nowrap}#cm-hist button{font:inherit;border:0;background:none;color:#b3261e;cursor:pointer}
 </style>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
@@ -90,7 +90,7 @@
 <h3 id="cm-hist-t">Mon carnet</h3>
 <div id="cm-hist"></div>
 <div class="mn-btns" style="margin-top:.6rem"><button type="button" class="btn sec" id="cm-csv">Exporter (CSV)</button></div>
-<p class="note">Le carnet reste dans ce navigateur, sur cet appareil. Exportez-le pour le garder ailleurs.</p>
+<p class="cm-sync" id="cm-sync" aria-live="polite"></p><p class="note">Sans compte, le carnet reste dans ce navigateur. L’export CSV permet aussi de le garder ailleurs.</p>
 </section>
 <section id="cm-regles"><div class="kicker">Rappel</div><h2>Comment on compte</h2>
 <ul class="check"><li>13 coups tirés, les <b>10 meilleurs</b> comptent : 100 points au plus.</li><li>Deux cartons C50 : 7 coups au plus sur l’un et 6 sur l’autre ; les meilleurs coups en trop comptent manqués.</li><li>Plus de 13 coups : on retire les coups de plus haute valeur.</li><li>Égalité : on départage au nombre de 10, puis de 9, etc.</li><li>Plateaux : 25 plateaux par série, un point par plateau touché.</li></ul></section>
@@ -153,15 +153,44 @@ ep.onchange=dessiner;
 function hist(){var l=lire();if(!l.length){$('cm-hist').innerHTML='<p class="note">Aucun match enregistré pour l’instant.</p>';return;}
 $('cm-hist').innerHTML='<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Épreuve</th><th>Score</th><th>Lieu</th><th></th></tr></thead><tbody>'+l.map(function(m,i){
 return'<tr><td>'+esc(m.date)+'</td><td>'+esc(nomEp(m.ep))+(m.notes?'<br><small>'+esc(m.notes)+'</small>':'')+'</td><td><b>'+esc(m.score)+'</b>'+(m.pl?' / 25':' / 100')+'</td><td>'+esc(m.lieu)+'</td><td><button type="button" data-i="'+i+'" aria-label="Supprimer">✕</button></td></tr>';}).join('')+'</tbody></table></div>';}
-$('cm-hist').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var l=lire();l.splice(+b.dataset.i,1);ecrire(l);hist();});
-$('cm-save').onclick=function(){var r=calc(),l=lire();l.unshift({date:$('cm-date').value,ep:ep.value,lieu:$('cm-lieu').value.trim(),score:r.score,detail:r.detail,pl:cible()==='PL',notes:$('cm-notes').value.trim()});
-$('cm-msg').textContent=ecrire(l)?'Enregistré dans votre carnet.':'Impossible d’enregistrer dans ce navigateur.';hist();};
+$('cm-hist').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var l=lire();l.splice(+b.dataset.i,1);ecrire(l);hist();if(window.MTS_CM_CHANGE)MTS_CM_CHANGE();});
+$('cm-save').onclick=function(){var r=calc(),l=lire();l.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('cm-date').value,ep:ep.value,lieu:$('cm-lieu').value.trim(),score:r.score,detail:r.detail,pl:cible()==='PL',notes:$('cm-notes').value.trim()});
+$('cm-msg').textContent=ecrire(l)?'Enregistré dans votre carnet.':'Impossible d’enregistrer dans ce navigateur.';hist();if(window.MTS_CM_CHANGE)MTS_CM_CHANGE();};
 $('cm-new').onclick=function(){vide();$('cm-notes').value='';$('cm-msg').textContent='';dessiner();};
 $('cm-csv').onclick=function(){var l=lire(),rows=[['Date','Épreuve','Score','Sur','Lieu','Coups','Notes']].concat(l.map(function(m){return[m.date,nomEp(m.ep),m.score,m.pl?25:100,m.lieu,m.detail,m.notes];}));
 var csv=rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"';}).join(';');}).join('\n');
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='carnet-armes-anciennes.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);};
 try{$('cm-date').value=new Date().toISOString().slice(0,10);}catch(e){}
+try{var q=new URLSearchParams(location.search).get('ep');if(q&&EP.some(function(e){return e[0]===q;}))ep.value=q;}catch(e){}
 vide();dessiner();hist();
+/* ---- Le carnet dans le compte MonTirSportif : pont du guide (donnees-pont.html), comme « Mes séries » du site Actu ----
+   Toujours gardé dans ce navigateur ; enregistré aussi dans le compte quand on y est connecté (connexion dans Mon espace du guide).
+   La version la plus récente gagne ; la première fois, les matchs de l'appareil et du compte sont réunis. */
+var GUIDE='https://guide.montirsportif.com',CLE='mlaic:carnet',MK=KEY+'-maj',pont=null,pret=false,nReq=0,tS=0,sync={etat:'',email:''};
+function majLoc(){try{return localStorage.getItem(MK)||'';}catch(e){return'';}}
+function setMaj(m){try{localStorage.setItem(MK,m);}catch(e){}}
+function envoyer(){if(!pret||!pont||!pont.contentWindow)return;try{pont.contentWindow.postMessage({mts:'don',op:'sync',id:++nReq,cle:CLE,v:{m:lire()},maj:majLoc()},GUIDE);}catch(e){}}
+function changer(){var t=Math.max(Date.now(),(Date.parse(majLoc())||0)+1);setMaj(new Date(t).toISOString());clearTimeout(tS);tS=setTimeout(envoyer,400);}
+function ligne(){var el=$('cm-sync');if(!el)return;var h='Votre carnet est enregistré sur cet appareil. <a href="'+GUIDE+'/mon-espace.html#me-compte" target="_blank" rel="noopener">Connectez-vous à votre compte MonTirSportif ↗</a> pour le retrouver sur tous vos appareils.';
+if(sync.etat==='ok')h='☁ Votre carnet est enregistré sur cet appareil et dans votre compte MonTirSportif'+(sync.email?' ('+esc(sync.email)+')':'')+'.';
+else if(sync.etat==='off'||sync.etat==='err')h='Votre carnet est enregistré sur cet appareil. Le compte MonTirSportif n’est pas joignable pour le moment.';
+el.innerHTML=h;}
+function idDe(m){return m.id||(m.date+'|'+m.ep+'|'+m.score+'|'+m.detail);}
+window.addEventListener('message',function(e){var d=e.data;if(e.origin!==GUIDE||!pont||e.source!==pont.contentWindow||!d||d.mts!=='don')return;
+if(d.op==='pret'){pret=true;envoyer();return;}
+if(d.op!=='rep'||d.cle!==CLE)return;sync.etat=d.etat||'';sync.email=d.email||'';
+var v=d.v,m=d.maj||'',loc=majLoc();
+if(v&&Array.isArray(v.m)&&m&&m!==loc){var rm=v.m.filter(function(x){return x&&typeof x==='object';});
+if(!loc){var vus={},u=[];rm.concat(lire()).forEach(function(x){var k=idDe(x);if(!vus[k]){vus[k]=1;u.push(x);}});
+u.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});ecrire(u);if(u.length>rm.length)changer();else setMaj(m);hist();}
+else if(m>loc){ecrire(rm);setMaj(m);hist();}}
+else if(!loc&&lire().length)changer();
+ligne();});
+window.addEventListener('storage',function(e){if(e.key===KEY)hist();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')envoyer();});
+window.MTS_CM_CHANGE=changer;
+pont=document.createElement('iframe');pont.src=GUIDE+'/donnees-pont.html';pont.title='Carnet MonTirSportif';pont.setAttribute('aria-hidden','true');pont.tabIndex=-1;
+pont.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(pont);ligne();
 })();
 </script>
 </body>

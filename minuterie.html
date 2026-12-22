@@ -74,16 +74,17 @@
 <option value="lor6">Plateaux, Lorenzoni à 6 tireurs : 70 min</option>
 <option value="lr10">Longue distance : 10 coups en 1 h</option>
 <option value="lr15">Longue distance : 15 coups en 1 h 30</option>
+<option value="lr90">Longue distance : 90 secondes par coup</option>
 </select></label>
 <label class="mn-c"><input type="checkbox" id="mn-prep" checked> 5 min de préparation avant le début</label>
 <label class="mn-c"><input type="checkbox" id="mn-son" checked> Sifflet</label>
 <div class="mn-disp idle" id="mn-disp" role="timer" aria-live="off"><div class="mn-ph" id="mn-ph">Prêt</div><div class="mn-t" id="mn-t">30:00</div><div class="mn-i" id="mn-i"></div></div>
-<div class="mn-btns"><button type="button" class="btn" id="mn-go">Démarrer</button><button type="button" class="btn sec" id="mn-stop">Arrêt temporaire</button><button type="button" class="btn sec" id="mn-raz">Remettre à zéro</button><button type="button" class="btn sec" id="mn-fs">Plein écran</button></div>
+<div class="mn-btns"><button type="button" class="btn" id="mn-go">Démarrer</button><button type="button" class="btn" id="mn-next" hidden>Coup suivant</button><button type="button" class="btn sec" id="mn-stop">Arrêt temporaire</button><button type="button" class="btn sec" id="mn-raz">Remettre à zéro</button><button type="button" class="btn sec" id="mn-fs">Plein écran</button></div>
 <p class="note" id="mn-aide"></p>
 </div>
 </section>
 <section id="mn-regles"><div class="kicker">Rappel</div><h2>Les temps des épreuves</h2>
-<ul class="check"><li>Précision : <b>13 coups en 30 minutes</b>, au moins 5 minutes de préparation avant.</li><li>Plateaux : Manton <b>75 min</b>, Lorenzoni <b>60 min</b> (70 min à 6 tireurs), par série de 25.</li><li>Longue distance : <b>1 h</b> pour 10 coups, <b>1 h 30</b> pour 15 coups.</li></ul><p>Signaux : 2 coups de sifflet brefs pour commencer, une série de coups brefs pour un arrêt temporaire, un coup long pour cesser le tir.</p></section>
+<ul class="check"><li>Précision : <b>13 coups en 30 minutes</b>, au moins 5 minutes de préparation avant.</li><li>Plateaux : Manton <b>75 min</b>, Lorenzoni <b>60 min</b> (70 min à 6 tireurs), par série de 25.</li><li>Longue distance : <b>1 h</b> pour 10 coups, <b>1 h 30</b> pour 15 coups, et <b>90 secondes par coup</b>.</li></ul><p>Signaux : 2 coups de sifflet brefs pour commencer, une série de coups brefs pour un arrêt temporaire, un coup long pour cesser le tir.</p></section>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p>
 </main>
 <footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -103,6 +104,7 @@ o.type='sine';o.frequency.value=2900;l.frequency.value=38;lg.gain.value=90;l.con
 g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.02);g.gain.setValueAtTime(.35,t0+dur-.04);g.gain.linearRampToValueAtTime(0,t0+dur);
 o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+dur+.02);l.stop(t0+dur+.02);}
 /* type : 'deux' (2 brefs), 'serie' (série de brefs), 'long' (1 long) */
+function bip(){var c=ac();if(!c)return;var t=c.currentTime+.05;var o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.linearRampToValueAtTime(0,t+.5);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.55);}
 function siffler(type){var c=ac();if(!c)return;var t=c.currentTime+.05;
 if(type==='deux'){coup(t,.22);coup(t+.38,.22);}else if(type==='serie'){for(var i=0;i<6;i++)coup(t+i*.28,.14);}else{coup(t,1.4);}}
 
@@ -112,32 +114,34 @@ manton:{t:4500,lab:'Série de 25 plateaux',aide:'Manton (silex) : 25 plateaux en
 lor:{t:3600,lab:'Série de 25 plateaux',aide:'Lorenzoni (percussion) : 25 plateaux en 60 minutes, 5 tireurs. Le temps part au lancer du premier plateau de match.'},
 lor6:{t:4200,lab:'Série de 25 plateaux',aide:'Lorenzoni à 6 tireurs : 10 minutes de plus, soit 70 minutes.'},
 lr10:{t:3600,lab:'10 coups comptés',aide:'Longue distance, 300 à 600 : 3 coups d’essai et 10 coups comptés en 1 heure, 90 secondes par coup.'},
-lr15:{t:5400,lab:'15 coups comptés',aide:'Longue distance, 900 et 1000 : 5 coups d’essai et 15 coups comptés en 1 h 30, 90 secondes par coup.'}};
+lr15:{t:5400,lab:'15 coups comptés',aide:'Longue distance, 900 et 1000 : 5 coups d’essai et 15 coups comptés en 1 h 30, 90 secondes par coup.'},
+lr90:{t:90,coup:true,lab:'Coup',aide:'Longue distance : 90 secondes par coup. Touchez « Coup suivant » après chaque coup ; un bip retentit si les 90 secondes sont écoulées.'}};
 function $(i){return document.getElementById(i);}
-var st={ph:'idle',left:0,tm:null,run:false};
+var st={ph:'idle',left:0,tm:null,run:false,n:1};
 function cfg(){return P[$('mn-prog').value];}
 function fmt(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
 function show(){var c=cfg(),d=$('mn-disp');$('mn-t').textContent=fmt(st.left||(st.ph==='idle'?c.t:0));
 d.className='mn-disp '+(st.ph==='prep'?'prep':st.ph==='tir'?(st.run?(st.left<=300?'warn':''):'stop'):st.ph==='fin'?'fin':'idle');
 $('mn-ph').textContent=st.ph==='prep'?'Préparation':st.ph==='tir'?(st.run?'Commencez le tir':'Cessez le tir temporairement'):st.ph==='fin'?'Cessez le tir':'Prêt';
-$('mn-i').textContent=st.ph==='tir'||st.ph==='fin'?c.lab:st.ph==='prep'?'Le tir commence à la fin du décompte':'';
+$('mn-i').textContent=st.ph==='tir'||st.ph==='fin'?(c.coup?c.lab+' '+st.n:c.lab):st.ph==='prep'?'Le tir commence à la fin du décompte':'';
 $('mn-go').textContent=st.ph==='tir'&&!st.run?'Reprendre le tir':st.run?'En cours':'Démarrer';$('mn-go').disabled=st.run;
 $('mn-stop').disabled=!(st.run&&st.ph==='tir');}
 function son(t){if($('mn-son').checked)siffler(t);}
 var last=0;
 function tick(){var now=Date.now(),dt=(now-last)/1000;last=now;st.left-=dt;
-if(st.left<=0){if(st.ph==='prep'){st.ph='tir';st.left=cfg().t;son('deux');}else{st.ph='fin';st.left=0;st.run=false;clearInterval(st.tm);son('long');}}
+if(st.left<=0){if(st.ph==='prep'){st.ph='tir';st.left=cfg().t;son('deux');}else if(cfg().coup){st.ph='fin';st.left=0;st.run=false;clearInterval(st.tm);if($('mn-son').checked)bip();}else{st.ph='fin';st.left=0;st.run=false;clearInterval(st.tm);son('long');}}
 show();}
 function go(){ac();if(st.ph==='idle'||st.ph==='fin'){if($('mn-prep').checked){st.ph='prep';st.left=300;}else{st.ph='tir';st.left=cfg().t;son('deux');}}
 else if(st.ph==='tir'&&!st.run){son('deux');}
 st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);show();}
 $('mn-go').onclick=go;
 $('mn-stop').onclick=function(){if(!st.run)return;st.run=false;clearInterval(st.tm);son('serie');show();};
-$('mn-raz').onclick=function(){clearInterval(st.tm);st={ph:'idle',left:0,tm:null,run:false};show();};
-$('mn-prog').onchange=function(){$('mn-aide').textContent=cfg().aide;if(!st.run&&st.ph!=='tir'){st.ph='idle';st.left=0;}show();};
+$('mn-raz').onclick=function(){clearInterval(st.tm);st={ph:'idle',left:0,tm:null,run:false,n:1};show();};
+$('mn-next').onclick=function(){ac();st.n++;st.ph='tir';st.left=cfg().t;st.run=true;last=Date.now();clearInterval(st.tm);st.tm=setInterval(tick,200);show();};
+$('mn-prog').onchange=function(){$('mn-next').hidden=!cfg().coup;$('mn-prep').closest('label').hidden=!!cfg().coup;if(cfg().coup)$('mn-prep').checked=false;st.n=1;$('mn-aide').textContent=cfg().aide;if(!st.run&&st.ph!=='tir'){st.ph='idle';st.left=0;}show();};
 $('mn-fs').onclick=function(){var d=$('mn-disp');if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();};
 try{var q=new URLSearchParams(location.search).get('prog');if(q&&P[q])$('mn-prog').value=q;}catch(e){}
-$('mn-aide').textContent=cfg().aide;show();
+$('mn-prog').onchange();show();
 })();
 </script>
 </body>

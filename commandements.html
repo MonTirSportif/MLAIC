@@ -100,6 +100,7 @@ o.type='sine';o.frequency.value=2900;l.frequency.value=38;lg.gain.value=90;l.con
 g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.02);g.gain.setValueAtTime(.35,t0+dur-.04);g.gain.linearRampToValueAtTime(0,t0+dur);
 o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+dur+.02);l.stop(t0+dur+.02);}
 /* type : 'deux' (2 brefs), 'serie' (série de brefs), 'long' (1 long) */
+function bip(){var c=ac();if(!c)return;var t=c.currentTime+.05;var o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.linearRampToValueAtTime(0,t+.5);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.55);}
 function siffler(type){var c=ac();if(!c)return;var t=c.currentTime+.05;
 if(type==='deux'){coup(t,.22);coup(t+.38,.22);}else if(type==='serie'){for(var i=0;i<6;i++)coup(t+i*.28,.14);}else{coup(t,1.4);}}
 

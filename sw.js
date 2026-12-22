@@ -1,6 +1,6 @@
 /* MonTirSportif – site MLAIC : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-mlaic-2026-12-22-epreuves-outils';
+var VERSION = 'mts-mlaic-2026-12-22-fiches-armes';
 var PRECACHE = [
   "./",
   "index.html",
@@ -13,6 +13,26 @@ var PRECACHE = [
   "commandements.html",
   "videotheque.html",
   "securite.html",
+  "armes.html",
+  "chargement.html",
+  "epreuve-cominazzo.html",
+  "epreuve-kuchenreuter.html",
+  "epreuve-colt.html",
+  "epreuve-mariette.html",
+  "epreuve-tanzutsu.html",
+  "epreuve-miquelet.html",
+  "epreuve-tanegashima.html",
+  "epreuve-hizadai.html",
+  "epreuve-vetterli.html",
+  "epreuve-pennsylvania.html",
+  "epreuve-lamarmora.html",
+  "epreuve-donald-malson.html",
+  "epreuve-maximilien.html",
+  "epreuve-minie.html",
+  "epreuve-whitworth.html",
+  "epreuve-walkyrie.html",
+  "epreuve-manton.html",
+  "epreuve-lorenzoni.html",
   "offline.html",
   "img/icones.svg",
   "css/site.css?v=20261217mlaic1",
