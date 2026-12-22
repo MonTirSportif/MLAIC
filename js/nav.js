@@ -21,7 +21,14 @@
   var T = {
     'index.html': ['Accueil', null],
     'plan-du-site.html': ['Plan du site', 'index.html'],
-    'a-propos.html': ['À propos', 'index.html']
+    'a-propos.html': ['À propos', 'index.html'],
+    'epreuves.html': ['Les épreuves', 'index.html'],
+    'outils.html': ['Les outils', 'index.html'],
+    'minuterie.html': ['La minuterie', 'outils.html'],
+    'carnet-de-match.html': ['Le carnet de match', 'outils.html'],
+    'commandements.html': ['Les commandements', 'outils.html'],
+    'videotheque.html': ['La vidéothèque', 'index.html'],
+    'securite.html': ['La sécurité', 'index.html']
   };
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 

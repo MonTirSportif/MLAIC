@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" data-mts-site="mlaic">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le carnet de match – MLAIC – MonTirSportif</title>
+<meta name="description" content="Carnet de match pour les armes anciennes : notez vos 13 coups, le total des 10 meilleurs et la répartition sur les cartons ; plateaux sur 25.">
+<link rel="canonical" href="https://mlaic.montirsportif.com/carnet-de-match.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="img/favicon-mlaic.svg">
+<link rel="icon" type="image/png" href="img/favicon-mlaic.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="MLAIC">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonTirSportif">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le carnet de match – MLAIC – MonTirSportif">
+<meta property="og:description" content="Carnet de match pour les armes anciennes : notez vos 13 coups, le total des 10 meilleurs et la répartition sur les cartons ; plateaux sur 25.">
+<meta property="og:url" content="https://mlaic.montirsportif.com/carnet-de-match.html">
+<meta property="og:image" content="https://mlaic.montirsportif.com/img/partage/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le tir aux armes anciennes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mlaic.montirsportif.com/img/partage/index.jpg">
+<link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261217mlaic1">
+<style>
+.enc{border-left:6px solid var(--acc);background:var(--bg2,#F4F5F7);border-radius:8px;padding:.7rem 1rem;margin:1rem 0;max-width:820px}
+.enc-t{font-weight:700;margin:0 0 .3rem}.enc p:last-child,.enc ul:last-child{margin-bottom:0}
+.enc.att{border-left-color:#8C5300}.enc.att .enc-t{color:#8C5300}
+@media (prefers-color-scheme:dark){.enc.att{border-left-color:#E0A040}.enc.att .enc-t{color:#E0A040}}
+.tbl-wrap{overflow-x:auto;max-width:100%}
+.btn{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:99px;padding:.55rem 1.1rem;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.fig.vz{overflow-x:auto;margin:1rem 0}.fig.vz svg{max-width:100%}
+
+.cm{max-width:820px}.cm-row{display:flex;flex-wrap:wrap;gap:.7rem}.cm-row label,.cm-n{display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.25rem}
+.cm select,.cm input,.cm textarea{font:inherit;font-weight:400;padding:.45rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
+.cm-n{margin:.8rem 0}.cm-aide{font-size:.9rem;color:var(--mut)}
+.cm-coups{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.5rem}
+.cm-cp{border:1px solid var(--line);border-radius:12px;padding:.4rem .5rem;background:var(--card);display:flex;flex-direction:column;gap:.25rem}
+.cm-cp b{font-size:.8rem;color:var(--mut)}.cm-cp input{width:100%;font-size:1.1rem;text-align:center}
+.cm-cp .cart{display:flex;gap:.2rem}.cm-cp .cart button{flex:1;font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:.15rem}
+.cm-cp .cart button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.cm-cp.out{opacity:.55}.cm-cp.zero input{text-decoration:line-through}
+.cm-pl{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;max-width:420px}
+.cm-pl button{font:inherit;font-weight:700;font-size:1.1rem;padding:.55rem 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
+.cm-pl button.x{background:#1e8e3e;border-color:#1e8e3e;color:#fff}.cm-pl button.o{background:#c4302b;border-color:#c4302b;color:#fff}
+.cm-res{margin:1rem 0;padding:.9rem 1rem;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.cm-res .big{font-family:"Barlow Condensed",system-ui;font-size:2.4rem;font-weight:700;color:var(--acc);line-height:1}
+.cm-res .warn{color:#b3261e;font-weight:600}.cm-msg{font-weight:600;color:var(--acc)}
+#cm-hist table td:first-child{white-space:nowrap}#cm-hist button{font:inherit;border:0;background:none;color:#b3261e;cursor:pointer}
+</style>
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+</head>
+<body>
+<a class="skip-link" href="#page">Aller au contenu</a>
+<header><div class="bar"><a class="logo" href="index.html" aria-label="MonTirSportif MLAIC — accueil"><img src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+<nav id="nav"><a href="index.html" style="--navc:#556B2F">Accueil</a><a href="epreuves.html" style="--navc:#556B2F">Les épreuves</a><a href="outils.html" class="on" aria-current="page" style="--navc:#556B2F">Les outils</a><a href="videotheque.html" style="--navc:#556B2F">Vidéothèque</a><a href="securite.html" style="--navc:#556B2F">Sécurité</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
+<main class="view on" id="page" style="--acc:#556B2F">
+<div class="theme-head"><img class="th-illus" src="img/picto-mlaic.webp" alt="" width="256" height="256"><div class="kicker">Les outils</div><h1>Le carnet de match</h1>
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-22">Mis à jour le 22 décembre 2026</time></p>
+<p class="lead">Notez vos coups : le carnet compte les 10 meilleurs, vérifie les cartons et garde vos matchs.</p></div>
+
+<section id="cm-outil" class="first"><div class="kicker">Feuille de marque</div><h2>Noter un match</h2>
+
+<div class="cm">
+<div class="cm-row"><label>Épreuve <select id="cm-ep"></select></label><label>Date <input type="date" id="cm-date"></label><label>Lieu <input type="text" id="cm-lieu" maxlength="60" placeholder="Stand, compétition…"></label></div>
+<div id="cm-prec">
+<p class="cm-aide" id="cm-aide"></p>
+<div class="cm-coups" id="cm-coups"></div>
+</div>
+<div id="cm-plat" hidden><p class="cm-aide">Touchez chaque plateau : <b>X</b> touché, <b>O</b> manqué.</p><div class="cm-pl" id="cm-pl"></div></div>
+<div class="cm-res" id="cm-res" aria-live="polite"></div>
+<label class="cm-n">Notes <textarea id="cm-notes" rows="2" maxlength="400" placeholder="Charge, balle, conditions, sensations…"></textarea></label>
+<div class="mn-btns"><button type="button" class="btn" id="cm-save">Enregistrer dans mon carnet</button><button type="button" class="btn sec" id="cm-new">Nouvelle feuille</button></div>
+<p class="cm-msg" id="cm-msg" aria-live="polite"></p>
+</div>
+<h3 id="cm-hist-t">Mon carnet</h3>
+<div id="cm-hist"></div>
+<div class="mn-btns" style="margin-top:.6rem"><button type="button" class="btn sec" id="cm-csv">Exporter (CSV)</button></div>
+<p class="note">Le carnet reste dans ce navigateur, sur cet appareil. Exportez-le pour le garder ailleurs.</p>
+</section>
+<section id="cm-regles"><div class="kicker">Rappel</div><h2>Comment on compte</h2>
+<ul class="check"><li>13 coups tirés, les <b>10 meilleurs</b> comptent : 100 points au plus.</li><li>Deux cartons C50 : 7 coups au plus sur l’un et 6 sur l’autre ; les meilleurs coups en trop comptent manqués.</li><li>Plus de 13 coups : on retire les coups de plus haute valeur.</li><li>Égalité : on départage au nombre de 10, puis de 9, etc.</li><li>Plateaux : 25 plateaux par série, un point par plateau touché.</li></ul></section>
+<p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p>
+</main>
+<footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
+<p class="foot-links"><a href="index.html">Accueil</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html" target="_blank" rel="noopener">bensport</a></p>
+<div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+<script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
+</footer>
+
+<script src="js/share.js?v=20261217mlaic1"></script>
+<script src="js/nav.js?v=20261222mlaic2" defer></script>
+<script src="js/search.js?v=20261217mlaic1" data-base=""></script>
+<script src="js/listen.js"></script>
+<script>
+(function(){
+var EP=[['p5','Cominazzo (n° 5), 25 m','C50'],['p6','Kuchenreuter (n° 6), 25 m','C50'],['p7','Colt (n° 7), 25 m','C50'],['p12','Mariette (n° 12), 25 m','C50'],['p28','Tanzutsu (n° 28), 25 m','C50'],
+['p1','Miquelet (n° 1), 50 m','C200'],['p14','Tanegashima (n° 14), 50 m','C200'],['p16','Hizadai (n° 16), 50 m','C200'],['p15','Vetterli (n° 15), 50 m','C50'],['p36','Pennsylvania (n° 36), 50 m','C50'],['p37','Lamarmora (n° 37), 50 m','C50'],['p23','Donald Malson (n° 23), 50 m','C50'],
+['p2','Maximilien (n° 2), 100 m','C50'],['p3','Minié (n° 3), 100 m','C50'],['p4','Whitworth (n° 4), 100 m','C50'],['p8','Walkyrie (n° 8), 100 m','C50'],
+['p21','Manton (n° 21), plateaux','PL'],['p22','Lorenzoni (n° 22), plateaux','PL'],['ent','Entraînement, deux cartons C50','C50'],['ent2','Entraînement, carton C200','C200']];
+var KEY='mts-mlaic-carnet';
+function $(i){return document.getElementById(i);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lire(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function ecrire(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch(e){return false;}}
+var ep=$('cm-ep');EP.forEach(function(e){var o=document.createElement('option');o.value=e[0];o.textContent=e[1];ep.appendChild(o);});
+function cible(){for(var i=0;i<EP.length;i++)if(EP[i][0]===ep.value)return EP[i][2];return'C50';}
+function nomEp(v){for(var i=0;i<EP.length;i++)if(EP[i][0]===v)return EP[i][1];return v;}
+var N=13,coups=[],pl=[];
+function vide(){coups=[];for(var i=0;i<N;i++)coups.push({v:'',c:i<7?'A':'B'});pl=[];for(var j=0;j<25;j++)pl.push('');}
+function dessiner(){var c=cible();$('cm-prec').hidden=c==='PL';$('cm-plat').hidden=c!=='PL';
+$('cm-aide').textContent=c==='C50'?'Notez la valeur de chaque coup (0 à 10) et le carton où il est tiré : 7 coups au plus sur un carton et 6 sur l’autre.':'Notez la valeur de chaque coup (0 à 10). Un seul carton C200 pour les 13 coups.';
+var h='';coups.forEach(function(k,i){h+='<div class="cm-cp" data-i="'+i+'"><b>Coup '+(i+1)+'</b><input type="number" inputmode="numeric" min="0" max="10" step="1" value="'+esc(k.v)+'" aria-label="Valeur du coup '+(i+1)+'">'+
+(c==='C50'?'<div class="cart"><button type="button" data-c="A" class="'+(k.c==='A'?'on':'')+'">Carton 1</button><button type="button" data-c="B" class="'+(k.c==='B'?'on':'')+'">Carton 2</button></div>':'')+'</div>';});
+$('cm-coups').innerHTML=h;
+$('cm-pl').innerHTML=pl.map(function(p,i){return'<button type="button" data-i="'+i+'" class="'+(p==='X'?'x':p==='O'?'o':'')+'" aria-label="Plateau '+(i+1)+'">'+(p||(i+1))+'</button>';}).join('');
+calc();}
+/* Règle 4.6 : sur deux cartons, au plus 7 coups sur l'un et 6 sur l'autre ; les meilleurs coups en trop comptent manqués. */
+function calc(){var c=cible(),r=$('cm-res'),h='';
+if(c==='PL'){var x=pl.filter(function(p){return p==='X';}).length,n=pl.filter(Boolean).length;
+r.innerHTML='<div class="big">'+x+' / 25</div><div>'+n+' plateau(x) noté(s)</div>';return {score:x,detail:pl.join('')};}
+var l=coups.map(function(k,i){var v=parseInt(k.v,10);return{i:i,v:isNaN(v)?null:Math.max(0,Math.min(10,v)),c:k.c,z:false};}).filter(function(k){return k.v!==null;});
+var notes=[];
+if(c==='C50'){['A','B'].forEach(function(cc){var s=l.filter(function(k){return k.c===cc;});if(s.length>7){s.sort(function(a,b){return b.v-a.v;});s.slice(0,s.length-7).forEach(function(k){k.z=true;});notes.push((s.length-7)+' coup(s) en trop sur le carton '+(cc==='A'?1:2)+' : les meilleurs comptent manqués.');}});
+var na=l.filter(function(k){return k.c==='A';}).length,nb=l.length-na;if(na>6&&nb>6)notes.push('Plus de 6 coups sur chaque carton : vérifiez la répartition.');}
+var vals=l.map(function(k){return k.z?0:k.v;});
+vals.sort(function(a,b){return b-a;});var best=vals.slice(0,10),tot=best.reduce(function(a,b){return a+b;},0);
+var d10=best.filter(function(v){return v===10;}).length,d9=best.filter(function(v){return v===9;}).length;
+Array.prototype.forEach.call(document.querySelectorAll('.cm-cp'),function(el){el.classList.remove('zero');});
+l.forEach(function(k){if(k.z){var el=document.querySelector('.cm-cp[data-i="'+k.i+'"]');if(el)el.classList.add('zero');}});
+h='<div class="big">'+tot+' / 100</div><div>Les 10 meilleurs coups sur '+l.length+' noté(s) · '+d10+' dix, '+d9+' neuf</div>';
+if(l.length>13)h+='<p class="warn">Plus de 13 coups : à la compétition, on retire les coups de plus haute valeur.</p>';
+notes.forEach(function(n){h+='<p class="warn">'+esc(n)+'</p>';});
+r.innerHTML=h;return{score:tot,detail:l.map(function(k){return k.v+(c==='C50'?(k.c==='A'?'¹':'²'):'');}).join(' '),d10:d10};}
+$('cm-coups').addEventListener('input',function(e){var b=e.target.closest('.cm-cp');if(!b)return;coups[+b.dataset.i].v=e.target.value;calc();});
+$('cm-coups').addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var b=t.closest('.cm-cp');coups[+b.dataset.i].c=t.dataset.c;dessiner();});
+$('cm-pl').addEventListener('click',function(e){var t=e.target.closest('button[data-i]');if(!t)return;var i=+t.dataset.i;pl[i]=pl[i]===''?'X':pl[i]==='X'?'O':'';dessiner();});
+ep.onchange=dessiner;
+function hist(){var l=lire();if(!l.length){$('cm-hist').innerHTML='<p class="note">Aucun match enregistré pour l’instant.</p>';return;}
+$('cm-hist').innerHTML='<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Épreuve</th><th>Score</th><th>Lieu</th><th></th></tr></thead><tbody>'+l.map(function(m,i){
+return'<tr><td>'+esc(m.date)+'</td><td>'+esc(nomEp(m.ep))+(m.notes?'<br><small>'+esc(m.notes)+'</small>':'')+'</td><td><b>'+esc(m.score)+'</b>'+(m.pl?' / 25':' / 100')+'</td><td>'+esc(m.lieu)+'</td><td><button type="button" data-i="'+i+'" aria-label="Supprimer">✕</button></td></tr>';}).join('')+'</tbody></table></div>';}
+$('cm-hist').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var l=lire();l.splice(+b.dataset.i,1);ecrire(l);hist();});
+$('cm-save').onclick=function(){var r=calc(),l=lire();l.unshift({date:$('cm-date').value,ep:ep.value,lieu:$('cm-lieu').value.trim(),score:r.score,detail:r.detail,pl:cible()==='PL',notes:$('cm-notes').value.trim()});
+$('cm-msg').textContent=ecrire(l)?'Enregistré dans votre carnet.':'Impossible d’enregistrer dans ce navigateur.';hist();};
+$('cm-new').onclick=function(){vide();$('cm-notes').value='';$('cm-msg').textContent='';dessiner();};
+$('cm-csv').onclick=function(){var l=lire(),rows=[['Date','Épreuve','Score','Sur','Lieu','Coups','Notes']].concat(l.map(function(m){return[m.date,nomEp(m.ep),m.score,m.pl?25:100,m.lieu,m.detail,m.notes];}));
+var csv=rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"';}).join(';');}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='carnet-armes-anciennes.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);};
+try{$('cm-date').value=new Date().toISOString().slice(0,10);}catch(e){}
+vide();dessiner();hist();
+})();
+</script>
+</body>
+</html>

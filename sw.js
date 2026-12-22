@@ -1,11 +1,18 @@
 /* MonTirSportif – site MLAIC : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-mlaic-2026-12-17-creation';
+var VERSION = 'mts-mlaic-2026-12-22-epreuves-outils';
 var PRECACHE = [
   "./",
   "index.html",
   "plan-du-site.html",
   "a-propos.html",
+  "epreuves.html",
+  "outils.html",
+  "minuterie.html",
+  "carnet-de-match.html",
+  "commandements.html",
+  "videotheque.html",
+  "securite.html",
   "offline.html",
   "img/icones.svg",
   "css/site.css?v=20261217mlaic1",
@@ -22,7 +29,7 @@ var PRECACHE = [
   "img/favicon-mlaic.png",
   "img/favicon-mlaic.svg",
   "js/listen.js",
-  "js/nav.js?v=20261217mlaic1",
+  "js/nav.js?v=20261222mlaic2",
   "js/search.js?v=20261217mlaic1",
   "js/search-index.js",
   "js/share.js?v=20261217mlaic1",
