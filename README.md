@@ -3,7 +3,7 @@
 https://mlaic.montirsportif.com/ — le tir aux armes anciennes à poudre noire et les épreuves de la MLAIC
 (Muzzle Loaders Associations International Committee).
 
-**Site en 6 langues** : le français est la référence, à la racine ; anglais, allemand, espagnol, italien et portugais dans `en/`, `de/`, `es/`, `it/`, `pt/`.
+**Site en 6 langues, et toute modification s’applique aux 6 langues** (voir `CLAUDE.md`) : le français est la référence, à la racine ; anglais, allemand, espagnol, italien et portugais dans `en/`, `de/`, `es/`, `it/`, `pt/`.
 
 - Les pages traduites sont écrites par `python3 outils/traduire.py` à partir des pages françaises : **ne jamais les modifier à la main**.
 - Après une modification d’une page française : `python3 outils/traduire.py --manque` liste les textes nouveaux ; les ajouter dans
