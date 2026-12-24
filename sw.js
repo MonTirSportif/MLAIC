@@ -1,6 +1,6 @@
 /* MonTirSportif – site MLAIC : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-mlaic-2026-12-22-noms-timers';
+var VERSION = 'mts-mlaic-2026-12-24-comptage';
 var PARTAGE = [
   "https://pistol.montirsportif.com/css/mts-commun.css",
   "https://pistol.montirsportif.com/js/footer-commun.js",
@@ -15,6 +15,7 @@ var PRECACHE = PARTAGE.concat([
   "plan-du-site.html",
   "a-propos.html",
   "epreuves.html",
+  "comptage-des-points.html",
   "outils.html",
   "minuterie.html",
   "carnet-de-match.html",
@@ -57,7 +58,7 @@ var PRECACHE = PARTAGE.concat([
   "img/favicon-mlaic.png",
   "img/favicon-mlaic.svg",
   "js/listen.js",
-  "js/nav.js?v=20261222mlaic3",
+  "js/nav.js?v=20261224mlaic1",
   "js/search.js?v=20261217mlaic1",
   "js/search-index.js",
   "js/share.js?v=20261217mlaic1",

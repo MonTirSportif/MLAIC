@@ -76,4 +76,4 @@ def partage(path, kicker, lignes):
     Image.open(TMP + '/partage.png').convert('RGB').save(path, quality=88)
 
 
-partage(OUT + '/img/partage/index.jpg', 'MLAIC · ARMES ANCIENNES · MONTIRSPORTIF', ['Le tir aux armes anciennes', 'Site en construction'])
+partage(OUT + '/img/partage/index.jpg', 'MLAIC · ARMES ANCIENNES · MONTIRSPORTIF', ['Le tir aux armes anciennes'])

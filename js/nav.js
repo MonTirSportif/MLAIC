@@ -23,6 +23,7 @@
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
     'epreuves.html': ['Les épreuves', 'index.html'],
+    'comptage-des-points.html': ['Le comptage des points', 'epreuves.html'],
     'outils.html': ['Les outils', 'index.html'],
     'minuterie.html': ['Le timer', 'outils.html'],
     'carnet-de-match.html': ['Le carnet de match', 'outils.html'],

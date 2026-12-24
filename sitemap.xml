@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mlaic.montirsportif.com/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://mlaic.montirsportif.com/epreuves.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/epreuves.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/comptage-des-points.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/outils.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/minuterie.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://mlaic.montirsportif.com/carnet-de-match.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/carnet-de-match.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/commandements.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/videotheque.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/securite.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -28,6 +29,6 @@
   <url><loc>https://mlaic.montirsportif.com/epreuve-walkyrie.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/epreuve-manton.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mlaic.montirsportif.com/epreuve-lorenzoni.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://mlaic.montirsportif.com/plan-du-site.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://mlaic.montirsportif.com/a-propos.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/plan-du-site.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mlaic.montirsportif.com/a-propos.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
