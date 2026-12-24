@@ -1,0 +1,380 @@
+{
+ "Série de 13 coups": {
+  "en": "13-shot relay",
+  "de": "Durchgang mit 13 Schüssen",
+  "es": "Tanda de 13 disparos",
+  "it": "Turno di 13 colpi",
+  "pt": "Série de 13 tiros"
+ },
+ "13 coups en 30 minutes, les 10 meilleurs comptent. Le coup de flambage et les amorces brûlées comptent dans les 30 minutes.": {
+  "en": "13 shots in 30 minutes, the best 10 count. The fouling shot and the caps you snap count within the 30 minutes.",
+  "de": "13 Schüsse in 30 Minuten, die 10 besten zählen. Reinigungsschuss und abgeschlagene Zündhütchen zählen zu den 30 Minuten.",
+  "es": "13 disparos en 30 minutos, cuentan los 10 mejores. El disparo de fogueo y los pistones quemados cuentan dentro de los 30 minutos.",
+  "it": "13 colpi in 30 minuti, contano i 10 migliori. Il colpo di sfiammata e le capsule bruciate contano nei 30 minuti.",
+  "pt": "13 tiros em 30 minutos, contam os 10 melhores. O tiro de limpeza e os fulminantes queimados contam dentro dos 30 minutos."
+ },
+ "Série de 25 plateaux": {
+  "en": "Series of 25 clays",
+  "de": "Durchgang mit 25 Scheiben",
+  "es": "Tanda de 25 platos",
+  "it": "Serie di 25 piattelli",
+  "pt": "Série de 25 pratos"
+ },
+ "Manton (silex) : 25 plateaux en 75 minutes, 5 tireurs au plus. Le temps part au lancer du premier plateau de match.": {
+  "en": "Manton (flintlock): 25 clays in 75 minutes, 5 shooters at most. Time starts when the first match clay is thrown.",
+  "de": "Manton (Steinschloss): 25 Scheiben in 75 Minuten, höchstens 5 Schützen. Die Zeit läuft ab dem Wurf der ersten Wertungsscheibe.",
+  "es": "Manton (chispa): 25 platos en 75 minutos, 5 tiradores como máximo. El tiempo empieza al lanzar el primer plato de competición.",
+  "it": "Manton (pietra focaia): 25 piattelli in 75 minuti, al massimo 5 tiratori. Il tempo parte al lancio del primo piattello di gara.",
+  "pt": "Manton (pederneira): 25 pratos em 75 minutos, 5 atiradores no máximo. O tempo começa com o lançamento do primeiro prato de prova."
+ },
+ "Lorenzoni (percussion) : 25 plateaux en 60 minutes, 5 tireurs. Le temps part au lancer du premier plateau de match.": {
+  "en": "Lorenzoni (percussion): 25 clays in 60 minutes, 5 shooters. Time starts when the first match clay is thrown.",
+  "de": "Lorenzoni (Perkussion): 25 Scheiben in 60 Minuten, 5 Schützen. Die Zeit läuft ab dem Wurf der ersten Wertungsscheibe.",
+  "es": "Lorenzoni (percusión): 25 platos en 60 minutos, 5 tiradores. El tiempo empieza al lanzar el primer plato de competición.",
+  "it": "Lorenzoni (percussione): 25 piattelli in 60 minuti, 5 tiratori. Il tempo parte al lancio del primo piattello di gara.",
+  "pt": "Lorenzoni (percussão): 25 pratos em 60 minutos, 5 atiradores. O tempo começa com o lançamento do primeiro prato de prova."
+ },
+ "Lorenzoni à 6 tireurs : 10 minutes de plus, soit 70 minutes.": {
+  "en": "Lorenzoni with 6 shooters: 10 extra minutes, so 70 minutes.",
+  "de": "Lorenzoni mit 6 Schützen: 10 Minuten mehr, also 70 Minuten.",
+  "es": "Lorenzoni con 6 tiradores: 10 minutos más, es decir, 70 minutos.",
+  "it": "Lorenzoni con 6 tiratori: 10 minuti in più, cioè 70 minuti.",
+  "pt": "Lorenzoni com 6 atiradores: mais 10 minutos, ou seja, 70 minutos."
+ },
+ "10 coups comptés": {
+  "en": "10 match shots",
+  "de": "10 Wertungsschüsse",
+  "es": "10 disparos puntuables",
+  "it": "10 colpi validi",
+  "pt": "10 tiros válidos"
+ },
+ "Longue distance, 300 à 600 : 3 coups d’essai et 10 coups comptés en 1 heure, 90 secondes par coup.": {
+  "en": "Long range, 300 to 600: 3 sighting shots and 10 match shots in 1 hour, 90 seconds per shot.",
+  "de": "Long Range, 300 bis 600: 3 Probeschüsse und 10 Wertungsschüsse in 1 Stunde, 90 Sekunden pro Schuss.",
+  "es": "Larga distancia, de 300 a 600: 3 disparos de ensayo y 10 puntuables en 1 hora, 90 segundos por disparo.",
+  "it": "Lunga distanza, da 300 a 600: 3 colpi di prova e 10 colpi validi in 1 ora, 90 secondi per colpo.",
+  "pt": "Longa distância, 300 a 600: 3 tiros de ensaio e 10 tiros válidos em 1 hora, 90 segundos por tiro."
+ },
+ "15 coups comptés": {
+  "en": "15 match shots",
+  "de": "15 Wertungsschüsse",
+  "es": "15 disparos puntuables",
+  "it": "15 colpi validi",
+  "pt": "15 tiros válidos"
+ },
+ "Longue distance, 900 et 1000 : 5 coups d’essai et 15 coups comptés en 1 h 30, 90 secondes par coup.": {
+  "en": "Long range, 900 and 1000: 5 sighting shots and 15 match shots in 1 h 30, 90 seconds per shot.",
+  "de": "Long Range, 900 und 1000: 5 Probeschüsse und 15 Wertungsschüsse in 1 h 30, 90 Sekunden pro Schuss.",
+  "es": "Larga distancia, 900 y 1000: 5 disparos de ensayo y 15 puntuables en 1 h 30, 90 segundos por disparo.",
+  "it": "Lunga distanza, 900 e 1000: 5 colpi di prova e 15 colpi validi in 1 h 30, 90 secondi per colpo.",
+  "pt": "Longa distância, 900 e 1000: 5 tiros de ensaio e 15 tiros válidos em 1 h 30, 90 segundos por tiro."
+ },
+ "Coup": {
+  "en": "Shot",
+  "de": "Schuss",
+  "es": "Disparo",
+  "it": "Colpo",
+  "pt": "Tiro"
+ },
+ "Longue distance : 90 secondes par coup. Touchez « Coup suivant » après chaque coup ; un bip retentit si les 90 secondes sont écoulées.": {
+  "en": "Long range: 90 seconds per shot. Tap “Next shot” after each shot; a beep sounds if the 90 seconds are up.",
+  "de": "Long Range: 90 Sekunden pro Schuss. Tippen Sie nach jedem Schuss auf „Nächster Schuss“; ein Signalton ertönt, wenn die 90 Sekunden vorbei sind.",
+  "es": "Larga distancia: 90 segundos por disparo. Toque «Disparo siguiente» después de cada disparo; suena un pitido si se agotan los 90 segundos.",
+  "it": "Lunga distanza: 90 secondi per colpo. Tocchi «Colpo successivo» dopo ogni colpo; un segnale acustico suona se i 90 secondi sono scaduti.",
+  "pt": "Longa distância: 90 segundos por tiro. Toque em «Tiro seguinte» depois de cada tiro; soa um sinal se os 90 segundos se esgotarem."
+ },
+ "Reprendre": {
+  "en": "Resume",
+  "de": "Fortsetzen",
+  "es": "Reanudar",
+  "it": "Riprendi",
+  "pt": "Retomar"
+ },
+ "Pause": {
+  "en": "Pause",
+  "de": "Pause",
+  "es": "Pausa",
+  "it": "Pausa",
+  "pt": "Pausa"
+ },
+ "Préparation": {
+  "en": "Preparation",
+  "de": "Vorbereitung",
+  "es": "Preparación",
+  "it": "Preparazione",
+  "pt": "Preparação"
+ },
+ "Commencez le tir": {
+  "en": "Commence firing",
+  "de": "Feuer frei",
+  "es": "Comiencen el fuego",
+  "it": "Iniziare il tiro",
+  "pt": "Iniciar o tiro"
+ },
+ "Cessez le tir temporairement": {
+  "en": "Cease firing temporarily",
+  "de": "Feuer vorübergehend einstellen",
+  "es": "Alto el fuego temporal",
+  "it": "Sospendere il tiro",
+  "pt": "Cessar o tiro temporariamente"
+ },
+ "Cessez le tir": {
+  "en": "Cease firing",
+  "de": "Feuer einstellen",
+  "es": "Alto el fuego",
+  "it": "Cessare il tiro",
+  "pt": "Cessar o tiro"
+ },
+ "Prêt": {
+  "en": "Ready",
+  "de": "Bereit",
+  "es": "Listo",
+  "it": "Pronto",
+  "pt": "Pronto"
+ },
+ "Le tir commence à la fin du décompte": {
+  "en": "Shooting starts at the end of the countdown",
+  "de": "Das Schießen beginnt am Ende des Countdowns",
+  "es": "El tiro empieza al final de la cuenta atrás",
+  "it": "Il tiro inizia alla fine del conto alla rovescia",
+  "pt": "O tiro começa no fim da contagem decrescente"
+ },
+ "Reprendre le tir": {
+  "en": "Resume firing",
+  "de": "Schießen fortsetzen",
+  "es": "Reanudar el tiro",
+  "it": "Riprendere il tiro",
+  "pt": "Retomar o tiro"
+ },
+ "En cours": {
+  "en": "Running",
+  "de": "Läuft",
+  "es": "En curso",
+  "it": "In corso",
+  "pt": "A decorrer"
+ },
+ "Démarrer": {
+  "en": "Start",
+  "de": "Starten",
+  "es": "Iniciar",
+  "it": "Avvia",
+  "pt": "Iniciar"
+ },
+ "Entraînement, deux cartons C50": {
+  "en": "Practice, two C50 targets",
+  "de": "Training, zwei C50-Scheiben",
+  "es": "Entrenamiento, dos blancos C50",
+  "it": "Allenamento, due bersagli C50",
+  "pt": "Treino, dois alvos C50"
+ },
+ "Entraînement, carton C200": {
+  "en": "Practice, C200 target",
+  "de": "Training, C200-Scheibe",
+  "es": "Entrenamiento, blanco C200",
+  "it": "Allenamento, bersaglio C200",
+  "pt": "Treino, alvo C200"
+ },
+ "Notez la valeur de chaque coup (0 à 10) et le carton où il est tiré : 7 coups au plus sur un carton et 6 sur l’autre.": {
+  "en": "Enter the value of each shot (0 to 10) and the target it was fired at: at most 7 shots on one target and 6 on the other.",
+  "de": "Tragen Sie den Wert jedes Schusses (0 bis 10) und die Scheibe ein: höchstens 7 Schüsse auf eine Scheibe und 6 auf die andere.",
+  "es": "Anote el valor de cada disparo (0 a 10) y el blanco al que se hizo: 7 disparos como máximo en un blanco y 6 en el otro.",
+  "it": "Annoti il valore di ogni colpo (da 0 a 10) e il bersaglio su cui è stato sparato: al massimo 7 colpi su un bersaglio e 6 sull’altro.",
+  "pt": "Registe o valor de cada tiro (0 a 10) e o alvo em que foi dado: no máximo 7 tiros num alvo e 6 no outro."
+ },
+ "Notez la valeur de chaque coup (0 à 10). Un seul carton C200 pour les 13 coups.": {
+  "en": "Enter the value of each shot (0 to 10). A single C200 target for the 13 shots.",
+  "de": "Tragen Sie den Wert jedes Schusses ein (0 bis 10). Eine einzige C200-Scheibe für die 13 Schüsse.",
+  "es": "Anote el valor de cada disparo (0 a 10). Un solo blanco C200 para los 13 disparos.",
+  "it": "Annoti il valore di ogni colpo (da 0 a 10). Un solo bersaglio C200 per i 13 colpi.",
+  "pt": "Registe o valor de cada tiro (0 a 10). Um só alvo C200 para os 13 tiros."
+ },
+ "\"><b>Coup ": {
+  "en": "\"><b>Shot ",
+  "de": "\"><b>Schuss ",
+  "es": "\"><b>Disparo ",
+  "it": "\"><b>Colpo ",
+  "pt": "\"><b>Tiro "
+ },
+ "aria-label=\"Valeur du coup ": {
+  "en": "aria-label=\"Value of shot ",
+  "de": "aria-label=\"Wert von Schuss ",
+  "es": "aria-label=\"Valor del disparo ",
+  "it": "aria-label=\"Valore del colpo ",
+  "pt": "aria-label=\"Valor do tiro "
+ },
+ "\">Carton 1<": {
+  "en": "\">Target 1<",
+  "de": "\">Scheibe 1<",
+  "es": "\">Blanco 1<",
+  "it": "\">Bersaglio 1<",
+  "pt": "\">Alvo 1<"
+ },
+ "\">Carton 2<": {
+  "en": "\">Target 2<",
+  "de": "\">Scheibe 2<",
+  "es": "\">Blanco 2<",
+  "it": "\">Bersaglio 2<",
+  "pt": "\">Alvo 2<"
+ },
+ "aria-label=\"Plateau ": {
+  "en": "aria-label=\"Clay ",
+  "de": "aria-label=\"Wurfscheibe ",
+  "es": "aria-label=\"Plato ",
+  "it": "aria-label=\"Piattello ",
+  "pt": "aria-label=\"Prato "
+ },
+ " plateau(x) noté(s)<": {
+  "en": " clay(s) entered<",
+  "de": " Scheibe(n) eingetragen<",
+  "es": " plato(s) anotado(s)<",
+  "it": " piattello/i segnato/i<",
+  "pt": " prato(s) registado(s)<"
+ },
+ " coup(s) en trop sur le carton ": {
+  "en": " extra shot(s) on target ",
+  "de": " überzählige(r) Schuss/Schüsse auf Scheibe ",
+  "es": " disparo(s) de más en el blanco ",
+  "it": " colpo/i in eccesso sul bersaglio ",
+  "pt": " tiro(s) a mais no alvo "
+ },
+ " : les meilleurs comptent manqués.": {
+  "en": ": the best ones count as misses.",
+  "de": ": Die besten zählen als Fehler.",
+  "es": ": los mejores cuentan como fallos.",
+  "it": ": i migliori contano come mancati.",
+  "pt": ": os melhores contam como falhados."
+ },
+ "Plus de 6 coups sur chaque carton : vérifiez la répartition.": {
+  "en": "More than 6 shots on each target: check the split.",
+  "de": "Mehr als 6 Schüsse auf jeder Scheibe: Prüfen Sie die Verteilung.",
+  "es": "Más de 6 disparos en cada blanco: compruebe el reparto.",
+  "it": "Più di 6 colpi su ogni bersaglio: verifichi la ripartizione.",
+  "pt": "Mais de 6 tiros em cada alvo: verifique a repartição."
+ },
+ "<div>Les 10 meilleurs coups sur ": {
+  "en": "<div>Best 10 shots out of ",
+  "de": "<div>Die 10 besten Schüsse von ",
+  "es": "<div>Los 10 mejores disparos de ",
+  "it": "<div>I 10 colpi migliori su ",
+  "pt": "<div>Os 10 melhores tiros de "
+ },
+ " noté(s) · ": {
+  "en": " entered · ",
+  "de": " eingetragenen · ",
+  "es": " anotado(s) · ",
+  "it": " segnato/i · ",
+  "pt": " registado(s) · "
+ },
+ " dix, ": {
+  "en": " tens, ",
+  "de": " Zehner, ",
+  "es": " dieces, ",
+  "it": " dieci, ",
+  "pt": " dez, "
+ },
+ " neuf</div>": {
+  "en": " nines</div>",
+  "de": " Neuner</div>",
+  "es": " nueves</div>",
+  "it": " nove</div>",
+  "pt": " nove</div>"
+ },
+ "Plus de 13 coups : à la compétition, on retire les coups de plus haute valeur.": {
+  "en": "More than 13 shots: in competition, the highest-value shots are removed.",
+  "de": "Mehr als 13 Schüsse: Im Wettkampf werden die höchsten Werte gestrichen.",
+  "es": "Más de 13 disparos: en competición se eliminan los de mayor valor.",
+  "it": "Più di 13 colpi: in gara si tolgono quelli di valore più alto.",
+  "pt": "Mais de 13 tiros: em competição, retiram-se os de maior valor."
+ },
+ "Aucun match enregistré pour l’instant.": {
+  "en": "No matches saved yet.",
+  "de": "Noch kein Wettkampf gespeichert.",
+  "es": "Aún no hay ninguna competición guardada.",
+  "it": "Nessuna gara salvata per ora.",
+  "pt": "Ainda não há provas guardadas."
+ },
+ "<th>Date</th><th>Épreuve</th><th>Score</th><th>Lieu</th>": {
+  "en": "<th>Date</th><th>Event</th><th>Score</th><th>Place</th>",
+  "de": "<th>Datum</th><th>Disziplin</th><th>Ergebnis</th><th>Ort</th>",
+  "es": "<th>Fecha</th><th>Prueba</th><th>Resultado</th><th>Lugar</th>",
+  "it": "<th>Data</th><th>Gara</th><th>Punteggio</th><th>Luogo</th>",
+  "pt": "<th>Data</th><th>Prova</th><th>Resultado</th><th>Local</th>"
+ },
+ "aria-label=\"Supprimer\"": {
+  "en": "aria-label=\"Delete\"",
+  "de": "aria-label=\"Löschen\"",
+  "es": "aria-label=\"Eliminar\"",
+  "it": "aria-label=\"Elimina\"",
+  "pt": "aria-label=\"Eliminar\""
+ },
+ "Enregistré dans votre carnet.": {
+  "en": "Saved to your log.",
+  "de": "In Ihrem Buch gespeichert.",
+  "es": "Guardado en su cuaderno.",
+  "it": "Salvato nel Suo diario.",
+  "pt": "Guardado no seu caderno."
+ },
+ "Impossible d’enregistrer dans ce navigateur.": {
+  "en": "Cannot save in this browser.",
+  "de": "In diesem Browser kann nicht gespeichert werden.",
+  "es": "No se puede guardar en este navegador.",
+  "it": "Impossibile salvare in questo browser.",
+  "pt": "Não é possível guardar neste navegador."
+ },
+ "['Date','Épreuve','Score','Sur','Lieu','Coups','Notes']": {
+  "en": "['Date','Event','Score','Out of','Place','Shots','Notes']",
+  "de": "['Datum','Disziplin','Ergebnis','Von','Ort','Schüsse','Notizen']",
+  "es": "['Fecha','Prueba','Resultado','Sobre','Lugar','Disparos','Notas']",
+  "it": "['Data','Gara','Punteggio','Su','Luogo','Colpi','Note']",
+  "pt": "['Data','Prova','Resultado','Em','Local','Tiros','Notas']"
+ },
+ "carnet-armes-anciennes.csv": {
+  "en": "muzzle-loading-log.csv",
+  "de": "vorderlader-wettkampfbuch.csv",
+  "es": "cuaderno-avancarga.csv",
+  "it": "diario-avancarica.csv",
+  "pt": "caderno-antecarga.csv"
+ },
+ "Votre carnet est enregistré sur cet appareil. <a href=\"": {
+  "en": "Your log is saved on this device. <a href=\"",
+  "de": "Ihr Buch ist auf diesem Gerät gespeichert. <a href=\"",
+  "es": "Su cuaderno está guardado en este dispositivo. <a href=\"",
+  "it": "Il Suo diario è salvato su questo dispositivo. <a href=\"",
+  "pt": "O seu caderno está guardado neste dispositivo. <a href=\""
+ },
+ "Connectez-vous à votre compte MonTirSportif ↗</a> pour le retrouver sur tous vos appareils.": {
+  "en": "Sign in to your MonTirSportif account ↗</a> to find it on all your devices.",
+  "de": "Melden Sie sich bei Ihrem MonTirSportif-Konto an ↗</a>, um es auf allen Ihren Geräten zu finden.",
+  "es": "Inicie sesión en su cuenta MonTirSportif ↗</a> para tenerlo en todos sus dispositivos.",
+  "it": "Acceda al Suo account MonTirSportif ↗</a> per ritrovarlo su tutti i Suoi dispositivi.",
+  "pt": "Inicie sessão na sua conta MonTirSportif ↗</a> para o encontrar em todos os seus dispositivos."
+ },
+ "☁ Votre carnet est enregistré sur cet appareil et dans votre compte MonTirSportif": {
+  "en": "☁ Your log is saved on this device and in your MonTirSportif account",
+  "de": "☁ Ihr Buch ist auf diesem Gerät und in Ihrem MonTirSportif-Konto gespeichert",
+  "es": "☁ Su cuaderno está guardado en este dispositivo y en su cuenta MonTirSportif",
+  "it": "☁ Il Suo diario è salvato su questo dispositivo e nel Suo account MonTirSportif",
+  "pt": "☁ O seu caderno está guardado neste dispositivo e na sua conta MonTirSportif"
+ },
+ "Votre carnet est enregistré sur cet appareil. Le compte MonTirSportif n’est pas joignable pour le moment.": {
+  "en": "Your log is saved on this device. The MonTirSportif account cannot be reached at the moment.",
+  "de": "Ihr Buch ist auf diesem Gerät gespeichert. Das MonTirSportif-Konto ist im Moment nicht erreichbar.",
+  "es": "Su cuaderno está guardado en este dispositivo. La cuenta MonTirSportif no está accesible en este momento.",
+  "it": "Il Suo diario è salvato su questo dispositivo. L’account MonTirSportif non è raggiungibile al momento.",
+  "pt": "O seu caderno está guardado neste dispositivo. A conta MonTirSportif não está acessível de momento."
+ },
+ "pont.title='Carnet MonTirSportif'": {
+  "en": "pont.title='MonTirSportif log'",
+  "de": "pont.title='Wettkampfbuch MonTirSportif'",
+  "es": "pont.title='Cuaderno MonTirSportif'",
+  "it": "pont.title='Diario MonTirSportif'",
+  "pt": "pont.title='Caderno MonTirSportif'"
+ },
+ "f.title=\"Vidéo\"": {
+  "en": "f.title=\"Video\"",
+  "de": "f.title=\"Video\"",
+  "es": "f.title=\"Vídeo\"",
+  "it": "f.title=\"Video\"",
+  "pt": "f.title=\"Vídeo\""
+ }
+}

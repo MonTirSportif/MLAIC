@@ -1,0 +1,746 @@
+{
+ "Available offline on this device": {
+  "de": "Offline auf diesem Gerät verfügbar",
+  "es": "Disponible sin conexión en este dispositivo",
+  "it": "Disponibile offline su questo dispositivo",
+  "pt": "Disponível sem ligação neste aparelho"
+ },
+ "Young shooters aged 7 to 14 (in French)": {
+  "de": "Junge Schützen von 7 bis 14 Jahren (auf Französisch)",
+  "es": "Jóvenes tiradores de 7 a 14 años (en francés)",
+  "it": "Giovani tiratori dai 7 ai 14 anni (in francese)",
+  "pt": "Jovens atiradores dos 7 aos 14 anos (em francês)"
+ },
+ "Slow": {
+  "de": "Langsam",
+  "es": "Lenta",
+  "it": "Lento",
+  "pt": "Lenta"
+ },
+ "Pistol": {
+  "de": "Pistole",
+  "es": "Pistola",
+  "it": "Pistola",
+  "pt": "Pistola"
+ },
+ "Back to normal display": {
+  "de": "Zurück zur normalen Anzeige",
+  "es": "Volver a la visualización normal",
+  "it": "Torna alla visualizzazione normale",
+  "pt": "Voltar à visualização normal"
+ },
+ "Crossbow": {
+  "de": "Armbrust",
+  "es": "Ballesta",
+  "it": "Balestra",
+  "pt": "Besta"
+ },
+ "Remove this page from “My pages”": {
+  "de": "Diese Seite aus „Meine Seiten“ entfernen",
+  "es": "Quitar esta página de «Mis páginas»",
+  "it": "Togli questa pagina da “Le mie pagine”",
+  "pt": "Remover esta página de «As minhas páginas»"
+ },
+ "Rifle": {
+  "de": "Gewehr",
+  "es": "Carabina",
+  "it": "Carabina",
+  "pt": "Carabina"
+ },
+ "Listen": {
+  "de": "Anhören",
+  "es": "Escuchar",
+  "it": "Ascolta",
+  "pt": "Ouvir"
+ },
+ "Search the MonTirSportif sites": {
+  "de": "Die MonTirSportif-Websites durchsuchen",
+  "es": "Buscar en los sitios MonTirSportif",
+  "it": "Cerca nei siti MonTirSportif",
+  "pt": "Pesquisar nos sites MonTirSportif"
+ },
+ "Double-click to listen from here": {
+  "de": "Doppelklick, um ab hier zu hören",
+  "es": "Doble clic para escuchar desde aquí",
+  "it": "Doppio clic per ascoltare da qui",
+  "pt": "Duplo clique para ouvir a partir daqui"
+ },
+ "Go to the TAR site (service arms, in French)": {
+  "de": "Zur Website TAR (Ordonnanzwaffen, auf Französisch)",
+  "es": "Ir al sitio TAR (armas reglamentarias, en francés)",
+  "it": "Vai al sito TAR (armi d’ordinanza, in francese)",
+  "pt": "Ir para o site TAR (armas de serviço, em francês)"
+ },
+ "The Egyptian god of writing (in French)": {
+  "de": "Der ägyptische Gott der Schrift (auf Französisch)",
+  "es": "El dios egipcio de la escritura (en francés)",
+  "it": "Il dio egizio della scrittura (in francese)",
+  "pt": "O deus egípcio da escrita (em francês)"
+ },
+ "Show more (": {
+  "de": "Mehr anzeigen (",
+  "es": "Ver más (",
+  "it": "Mostra di più (",
+  "pt": "Mostrar mais ("
+ },
+ "Club life (in French)": {
+  "de": "Vereinsleben (auf Französisch)",
+  "es": "Vida del club (en francés)",
+  "it": "Vita del club (in francese)",
+  "pt": "Vida do clube (em francês)"
+ },
+ "What’s new": {
+  "de": "Neuigkeiten",
+  "es": "Novedades",
+  "it": "Novità",
+  "pt": "Novidades"
+ },
+ "MonTirSportif sites": {
+  "de": "MonTirSportif-Websites",
+  "es": "Sitios MonTirSportif",
+  "it": "Siti MonTirSportif",
+  "pt": "Sites MonTirSportif"
+ },
+ "My pages": {
+  "de": "Meine Seiten",
+  "es": "Mis páginas",
+  "it": "Le mie pagine",
+  "pt": "As minhas páginas"
+ },
+ "Add this page to “My pages” (saved on this device)": {
+  "de": "Diese Seite zu „Meine Seiten“ hinzufügen (auf diesem Gerät gespeichert)",
+  "es": "Añadir esta página a «Mis páginas» (guardada en este dispositivo)",
+  "it": "Aggiungi questa pagina a “Le mie pagine” (salvata su questo dispositivo)",
+  "pt": "Adicionar esta página a «As minhas páginas» (guardada neste aparelho)"
+ },
+ "Safety": {
+  "de": "Sicherheit",
+  "es": "Seguridad",
+  "it": "Sicurezza",
+  "pt": "Segurança"
+ },
+ "Type one or more words.": {
+  "de": "Geben Sie ein oder mehrere Wörter ein.",
+  "es": "Escriba una o varias palabras.",
+  "it": "Scriva una o più parole.",
+  "pt": "Escreva uma ou mais palavras."
+ },
+ "Shooter preparation (in French)": {
+  "de": "Vorbereitung des Schützen (auf Französisch)",
+  "es": "Preparación del tirador (en francés)",
+  "it": "Preparazione del tiratore (in francese)",
+  "pt": "Preparação do atirador (em francês)"
+ },
+ " results on this site: refine your search.": {
+  "de": "Ergebnisse auf dieser Website: Verfeinern Sie Ihre Suche.",
+  "es": "resultados en este sitio: afine su búsqueda.",
+  "it": "risultati su questo sito: affina la ricerca.",
+  "pt": "resultados neste site: afine a pesquisa."
+ },
+ "page available offline on this device.": {
+  "de": "Seite offline auf diesem Gerät verfügbar.",
+  "es": "página disponible sin conexión en este dispositivo.",
+  "it": "pagine disponibili offline su questo dispositivo.",
+  "pt": "página disponível sem ligação neste aparelho."
+ },
+ "Share": {
+  "de": "Teilen",
+  "es": "Compartir",
+  "it": "Condividi",
+  "pt": "Partilhar"
+ },
+ "Go to the Prov site (in French)": {
+  "de": "Zur Website Prov (auf Französisch)",
+  "es": "Ir al sitio Prov (en francés)",
+  "it": "Vai al sito Prov (in francese)",
+  "pt": "Ir para o site Prov (em francês)"
+ },
+ "Normal display": {
+  "de": "Normale Anzeige",
+  "es": "Visualización normal",
+  "it": "Visualizzazione normale",
+  "pt": "Visualização normal"
+ },
+ "Install the app": {
+  "de": "App installieren",
+  "es": "Instalar la app",
+  "it": "Installa l’app",
+  "pt": "Instalar a aplicação"
+ },
+ "Print / PDF": {
+  "de": "Drucken / PDF",
+  "es": "Imprimir / PDF",
+  "it": "Stampa / PDF",
+  "pt": "Imprimir / PDF"
+ },
+ "Listen to this page (read by your device’s voice; nothing is sent)": {
+  "de": "Diese Seite anhören (von der Stimme Ihres Geräts gelesen; nichts wird gesendet)",
+  "es": "Escuchar esta página (leída por la voz de su dispositivo; no se envía nada)",
+  "it": "Ascolta questa pagina (letta dalla voce del Suo dispositivo; non viene inviato nulla)",
+  "pt": "Ouvir esta página (lida pela voz do seu aparelho; nada é enviado)"
+ },
+ "ISSF rifle": {
+  "de": "ISSF-Gewehr",
+  "es": "Carabina ISSF",
+  "it": "Carabina ISSF",
+  "pt": "Carabina ISSF"
+ },
+ "Install this site as an app on your device (works even without a network)": {
+  "de": "Installieren Sie diese Website als App auf Ihrem Gerät (funktioniert auch ohne Netz)",
+  "es": "Instale este sitio como app en su dispositivo (funciona incluso sin red)",
+  "it": "Installi questo sito come app sul Suo dispositivo (funziona anche senza rete)",
+  "pt": "Instale este site como aplicação no seu aparelho (funciona mesmo sem rede)"
+ },
+ "Preparation": {
+  "de": "Vorbereitung",
+  "es": "Preparación",
+  "it": "Preparazione",
+  "pt": "Preparação"
+ },
+ "Copy the link": {
+  "de": "Link kopieren",
+  "es": "Copiar el enlace",
+  "it": "Copia il link",
+  "pt": "Copiar a ligação"
+ },
+ "Find your way around": {
+  "de": "Sich zurechtfinden",
+  "es": "Moverse por el sitio",
+  "it": "Orientarsi nel sito",
+  "pt": "Orientar-se"
+ },
+ "The Prov site (in French) ↗": {
+  "de": "Die Website Prov (auf Französisch) ↗",
+  "es": "El sitio Prov (en francés) ↗",
+  "it": "Il sito Prov (in francese) ↗",
+  "pt": "O site Prov (em francês) ↗"
+ },
+ "Reading speed": {
+  "de": "Lesegeschwindigkeit",
+  "es": "Velocidad de lectura",
+  "it": "Velocità di lettura",
+  "pt": "Velocidade de leitura"
+ },
+ "Fast": {
+  "de": "Schnell",
+  "es": "Rápida",
+  "it": "Veloce",
+  "pt": "Rápida"
+ },
+ "Go to the Pistol site (in French)": {
+  "de": "Zur Website Pistole (auf Französisch)",
+  "es": "Ir al sitio Pistola (en francés)",
+  "it": "Vai al sito Pistola (in francese)",
+  "pt": "Ir para o site Pistola (em francês)"
+ },
+ "Sport shooting news (in French)": {
+  "de": "Nachrichten aus dem Sportschießen (auf Französisch)",
+  "es": "Actualidad del tiro deportivo (en francés)",
+  "it": "Notizie dal tiro sportivo (in francese)",
+  "pt": "Notícias do tiro desportivo (em francês)"
+ },
+ "Top of page": {
+  "de": "Seitenanfang",
+  "es": "Arriba de la página",
+  "it": "Inizio pagina",
+  "pt": "Topo da página"
+ },
+ "Back to the top of the page": {
+  "de": "Zurück zum Seitenanfang",
+  "es": "Volver arriba de la página",
+  "it": "Torna in cima alla pagina",
+  "pt": "Voltar ao topo da página"
+ },
+ "Go to the Thot site (in French)": {
+  "de": "Zur Website Thot (auf Französisch)",
+  "es": "Ir al sitio Thot (en francés)",
+  "it": "Vai al sito Thot (in francese)",
+  "pt": "Ir para o site Thot (em francês)"
+ },
+ "Searching the other sites…": {
+  "de": "Die anderen Websites werden durchsucht…",
+  "es": "Buscando en los otros sitios…",
+  "it": "Ricerca sugli altri siti…",
+  "pt": "A pesquisar nos outros sites…"
+ },
+ "Matches in Provence (in French)": {
+  "de": "Wettkämpfe in der Provence (auf Französisch)",
+  "es": "Competiciones en Provenza (en francés)",
+  "it": "Gare in Provenza (in francese)",
+  "pt": "Provas na Provença (em francês)"
+ },
+ "← Previous page": {
+  "de": "← Vorherige Seite",
+  "es": "← Página anterior",
+  "it": "← Pagina precedente",
+  "pt": "← Página anterior"
+ },
+ "Go to SQ (Sport Quantum electronic target)": {
+  "de": "Zu SQ (elektronische Scheibe Sport Quantum)",
+  "es": "Ir a SQ (blanco electrónico Sport Quantum)",
+  "it": "Vai a SQ (bersaglio elettronico Sport Quantum)",
+  "pt": "Ir para SQ (alvo eletrónico Sport Quantum)"
+ },
+ "On the other MonTirSportif sites (in French)": {
+  "de": "Auf den anderen MonTirSportif-Websites (auf Französisch)",
+  "es": "En los otros sitios MonTirSportif (en francés)",
+  "it": "Sugli altri siti MonTirSportif (in francese)",
+  "pt": "Nos outros sites MonTirSportif (em francês)"
+ },
+ "No results on the other sites.": {
+  "de": "Keine Ergebnisse auf den anderen Websites.",
+  "es": "Ningún resultado en los otros sitios.",
+  "it": "Nessun risultato sugli altri siti.",
+  "pt": "Nenhum resultado nos outros sites."
+ },
+ "Resume": {
+  "de": "Fortsetzen",
+  "es": "Reanudar",
+  "it": "Riprendi",
+  "pt": "Retomar"
+ },
+ "Loading…": {
+  "de": "Wird geladen…",
+  "es": "Cargando…",
+  "it": "Caricamento…",
+  "pt": "A carregar…"
+ },
+ "Change MonTirSportif site": {
+  "de": "MonTirSportif-Website wechseln",
+  "es": "Cambiar de sitio MonTirSportif",
+  "it": "Cambia sito MonTirSportif",
+  "pt": "Mudar de site MonTirSportif"
+ },
+ "More from MonTirSportif": {
+  "de": "Mehr von MonTirSportif",
+  "es": "Más de MonTirSportif",
+  "it": "Ancora MonTirSportif",
+  "pt": "Mais MonTirSportif"
+ },
+ "The Pistol site (in French) ↗": {
+  "de": "Die Website Pistole (auf Französisch) ↗",
+  "es": "El sitio Pistola (en francés) ↗",
+  "it": "Il sito Pistola (in francese) ↗",
+  "pt": "O site Pistola (em francês) ↗"
+ },
+ "Sport Quantum electronic target": {
+  "de": "Elektronische Scheibe Sport Quantum",
+  "es": "Blanco electrónico Sport Quantum",
+  "it": "Bersaglio elettronico Sport Quantum",
+  "pt": "Alvo eletrónico Sport Quantum"
+ },
+ "Neighbouring pages": {
+  "de": "Nachbarseiten",
+  "es": "Páginas vecinas",
+  "it": "Pagine vicine",
+  "pt": "Páginas vizinhas"
+ },
+ "Breadcrumb": {
+  "de": "Brotkrümelnavigation",
+  "es": "Ruta de navegación",
+  "it": "Percorso di navigazione",
+  "pt": "Trilho de navegação"
+ },
+ "Offline: pages already saved remain available.": {
+  "de": "Offline: Bereits gespeicherte Seiten bleiben verfügbar.",
+  "es": "Sin conexión: las páginas ya guardadas siguen disponibles.",
+  "it": "Offline: le pagine già salvate restano disponibili.",
+  "pt": "Sem ligação: as páginas já guardadas continuam disponíveis."
+ },
+ "Very fast": {
+  "de": "Sehr schnell",
+  "es": "Muy rápida",
+  "it": "Molto veloce",
+  "pt": "Muito rápida"
+ },
+ "Some sites could not be searched.": {
+  "de": "Einige Websites konnten nicht durchsucht werden.",
+  "es": "No se pudo buscar en algunos sitios.",
+  "it": "Non è stato possibile cercare in alcuni siti.",
+  "pt": "Não foi possível pesquisar em alguns sites."
+ },
+ "Saved on this device, for this site.": {
+  "de": "Auf diesem Gerät gespeichert, für diese Website.",
+  "es": "Guardado en este dispositivo, para este sitio.",
+  "it": "Salvato su questo dispositivo, per questo sito.",
+  "pt": "Guardado neste aparelho, para este site."
+ },
+ "Find your way": {
+  "de": "Sich zurechtfinden",
+  "es": "Orientarse",
+  "it": "Orientarsi",
+  "pt": "Orientar-se"
+ },
+ "Go to the Club site (in French)": {
+  "de": "Zur Website Club (auf Französisch)",
+  "es": "Ir al sitio Club (en francés)",
+  "it": "Vai al sito Club (in francese)",
+  "pt": "Ir para o site Clube (em francês)"
+ },
+ "App navigation": {
+  "de": "App-Navigation",
+  "es": "Navegación por la app",
+  "it": "Navigazione dell’app",
+  "pt": "Navegação na aplicação"
+ },
+ "Search terms": {
+  "de": "Suchbegriffe",
+  "es": "Términos de búsqueda",
+  "it": "Termini di ricerca",
+  "pt": "Termos de pesquisa"
+ },
+ "Copy this link:": {
+  "de": "Diesen Link kopieren:",
+  "es": "Copie este enlace:",
+  "it": "Copi questo link:",
+  "pt": "Copie esta ligação:"
+ },
+ "Go to the Shooting School site (in French)": {
+  "de": "Zur Website Schießschule (auf Französisch)",
+  "es": "Ir al sitio Escuela de tiro (en francés)",
+  "it": "Vai al sito Scuola di tiro (in francese)",
+  "pt": "Ir para o site Escola de Tiro (em francês)"
+ },
+ "The Club site (in French) ↗": {
+  "de": "Die Website Club (auf Französisch) ↗",
+  "es": "El sitio Club (en francés) ↗",
+  "it": "Il sito Club (in francese) ↗",
+  "pt": "O site Clube (em francês) ↗"
+ },
+ "The other sites cannot be reached (offline?).": {
+  "de": "Die anderen Websites sind nicht erreichbar (offline?).",
+  "es": "No se puede acceder a los otros sitios (¿sin conexión?).",
+  "it": "Gli altri siti non sono raggiungibili (offline?).",
+  "pt": "Não é possível aceder aos outros sites (sem ligação?)."
+ },
+ "Large display: bigger text and buttons": {
+  "de": "Große Anzeige: größerer Text und größere Schaltflächen",
+  "es": "Visualización grande: texto y botones más grandes",
+  "it": "Visualizzazione grande: testo e pulsanti più grandi",
+  "pt": "Visualização grande: texto e botões maiores"
+ },
+ "No pages yet. Tap ☆ My pages at the top of a page to add it here.": {
+  "de": "Noch keine Seiten. Tippen Sie oben auf einer Seite auf ☆ Meine Seiten, um sie hier hinzuzufügen.",
+  "es": "Aún no hay páginas. Toque ☆ Mis páginas en lo alto de una página para añadirla aquí.",
+  "it": "Ancora nessuna pagina. Tocchi ☆ Le mie pagine in cima a una pagina per aggiungerla qui.",
+  "pt": "Ainda não há páginas. Toque em ☆ As minhas páginas no topo de uma página para a acrescentar aqui."
+ },
+ "Change site": {
+  "de": "Website wechseln",
+  "es": "Cambiar de sitio",
+  "it": "Cambia sito",
+  "pt": "Mudar de site"
+ },
+ "Share via your device…": {
+  "de": "Über Ihr Gerät teilen…",
+  "es": "Compartir desde su dispositivo…",
+  "it": "Condividi con il dispositivo…",
+  "pt": "Partilhar através do aparelho…"
+ },
+ "Search": {
+  "de": "Suchen",
+  "es": "Buscar",
+  "it": "Cerca",
+  "pt": "Pesquisar"
+ },
+ "Service arms shooting (in French)": {
+  "de": "Schießen mit Ordonnanzwaffen (auf Französisch)",
+  "es": "Tiro con armas reglamentarias (en francés)",
+  "it": "Tiro con armi d’ordinanza (in francese)",
+  "pt": "Tiro com armas de serviço (em francês)"
+ },
+ "No results on this site for “": {
+  "de": "Keine Ergebnisse auf dieser Website für „",
+  "es": "Ningún resultado en este sitio para «",
+  "it": "Nessun risultato su questo sito per “",
+  "pt": "Nenhum resultado neste site para «"
+ },
+ "Next page →": {
+  "de": "Nächste Seite →",
+  "es": "Página siguiente →",
+  "it": "Pagina successiva →",
+  "pt": "Página seguinte →"
+ },
+ "Link copied ✓": {
+  "de": "Link kopiert ✓",
+  "es": "Enlace copiado ✓",
+  "it": "Link copiato ✓",
+  "pt": "Ligação copiada ✓"
+ },
+ "Go to the Handi site (para shooting, in French)": {
+  "de": "Zur Website Handi (Para-Schießen, auf Französisch)",
+  "es": "Ir al sitio Handi (para tiro, en francés)",
+  "it": "Vai al sito Handi (para-tiro, in francese)",
+  "pt": "Ir para o site Handi (para-tiro, em francês)"
+ },
+ "Back: ": {
+  "de": "Zurück: ",
+  "es": "Volver: ",
+  "it": "Indietro: ",
+  "pt": "Voltar: "
+ },
+ "Large display": {
+  "de": "Große Anzeige",
+  "es": "Visualización grande",
+  "it": "Visualizzazione grande",
+  "pt": "Visualização grande"
+ },
+ "The Actu site (in French) ↗": {
+  "de": "Die Website Actu (auf Französisch) ↗",
+  "es": "El sitio Actu (en francés) ↗",
+  "it": "Il sito Actu (in francese) ↗",
+  "pt": "O site Actu (em francês) ↗"
+ },
+ "Shooting School": {
+  "de": "Schießschule",
+  "es": "Escuela de tiro",
+  "it": "Scuola di tiro",
+  "pt": "Escola de Tiro"
+ },
+ "The Handi site (in French) ↗": {
+  "de": "Die Website Handi (auf Französisch) ↗",
+  "es": "El sitio Handi (en francés) ↗",
+  "it": "Il sito Handi (in francese) ↗",
+  "pt": "O site Handi (em francês) ↗"
+ },
+ "Close": {
+  "de": "Schließen",
+  "es": "Cerrar",
+  "it": "Chiudi",
+  "pt": "Fechar"
+ },
+ "ISSF pistol (in French)": {
+  "de": "ISSF-Pistole (auf Französisch)",
+  "es": "Pistola ISSF (en francés)",
+  "it": "Pistola ISSF (in francese)",
+  "pt": "Pistola ISSF (em francês)"
+ },
+ "Show less ▲": {
+  "de": "Weniger anzeigen ▲",
+  "es": "Ver menos ▲",
+  "it": "Mostra meno ▲",
+  "pt": "Mostrar menos ▲"
+ },
+ "Disability and para shooting (in French)": {
+  "de": "Schießen mit Behinderung und Para-Schießen (auf Französisch)",
+  "es": "Tiro adaptado y para tiro (en francés)",
+  "it": "Tiro per disabili e para-tiro (in francese)",
+  "pt": "Tiro adaptado e para-tiro (em francês)"
+ },
+ "Language": {
+  "de": "Sprache",
+  "es": "Idioma",
+  "it": "Lingua",
+  "pt": "Idioma"
+ },
+ "★ My pages": {
+  "de": "★ Meine Seiten",
+  "es": "★ Mis páginas",
+  "it": "★ Le mie pagine",
+  "pt": "★ As minhas páginas"
+ },
+ "The MonTirSportif sites": {
+  "de": "Die MonTirSportif-Websites",
+  "es": "Los sitios MonTirSportif",
+  "it": "I siti MonTirSportif",
+  "pt": "Os sites MonTirSportif"
+ },
+ "Go to the Actu site (news, in French)": {
+  "de": "Zur Website Actu (Nachrichten, auf Französisch)",
+  "es": "Ir al sitio Actu (actualidad, en francés)",
+  "it": "Vai al sito Actu (notizie, in francese)",
+  "pt": "Ir para o site Actu (notícias, em francês)"
+ },
+ "On this site": {
+  "de": "Auf dieser Website",
+  "es": "En este sitio",
+  "it": "Su questo sito",
+  "pt": "Neste site"
+ },
+ "Share this page by email or on social media": {
+  "de": "Teile diese Seite per E-Mail oder in sozialen Netzwerken",
+  "es": "Comparte esta página por correo o en redes sociales",
+  "it": "Condividi questa pagina per email o sui social",
+  "pt": "Partilhar esta página por e-mail ou nas redes sociais"
+ },
+ "Site map": {
+  "de": "Seitenübersicht",
+  "es": "Mapa del sitio",
+  "it": "Mappa del sito",
+  "pt": "Mapa do site"
+ },
+ " results on the other sites: refine your search.": {
+  "de": "Ergebnisse auf den anderen Websites: Verfeinern Sie Ihre Suche.",
+  "es": "resultados en los otros sitios: afine su búsqueda.",
+  "it": "risultati sugli altri siti: affina la ricerca.",
+  "pt": "resultados nos outros sites: afine a pesquisa."
+ },
+ "In my pages": {
+  "de": "In meinen Seiten",
+  "es": "En mis páginas",
+  "it": "Nelle mie pagine",
+  "pt": "Nas minhas páginas"
+ },
+ "Home": {
+  "de": "Start",
+  "es": "Inicio",
+  "it": "Home",
+  "pt": "Início"
+ },
+ "Stop": {
+  "es": "Detener",
+  "it": "Ferma",
+  "pt": "Parar",
+  "de": "Stopp"
+ },
+ "Listening": {
+  "es": "Escuchando",
+  "it": "In ascolto",
+  "pt": "A ouvir",
+  "de": "Wiedergabe läuft"
+ },
+ "Remove ": {
+  "es": "Quitar ",
+  "it": "Rimuovi ",
+  "pt": "Remover ",
+  "de": "Entfernen: "
+ },
+ " site": {
+  "es": "",
+  "it": "",
+  "pt": " ",
+  "de": ""
+ },
+ "Quizzes (in French)": {
+  "de": "Quizfragen (auf Französisch)",
+  "es": "Cuestionarios (en francés)",
+  "it": "Quiz (in francese)",
+  "pt": "Testes (em francês)"
+ },
+ "Refereeing (in French)": {
+  "de": "Kampfrichterwesen (auf Französisch)",
+  "es": "Arbitraje (en francés)",
+  "it": "Arbitraggio (in francese)",
+  "pt": "Arbitragem (em francês)"
+ },
+ "Safety rules": {
+  "de": "Die Sicherheitsregeln",
+  "es": "Las reglas de seguridad",
+  "it": "Le regole di sicurezza",
+  "pt": "As regras de segurança"
+ },
+ "Search: Minié, loading, safety…": {
+  "de": "Suchen: Minié, Laden, Sicherheit…",
+  "es": "Buscar: Minié, carga, seguridad…",
+  "it": "Cerca: Minié, caricamento, sicurezza…",
+  "pt": "Pesquisar: Minié, carregamento, segurança…"
+ },
+ "”.": {
+  "de": "“.",
+  "es": "».",
+  "it": "».",
+  "pt": "»."
+ },
+ "IAU crossbow: match and field": {
+  "de": "IAU-Armbrust: Match und Field",
+  "es": "Ballesta IAU: match y field",
+  "it": "Balestra IAU: match e field",
+  "pt": "Besta IAU: match e field"
+ },
+ "You are on the Muzzle-loading site": {
+  "de": "Sie sind auf der Website Vorderlader",
+  "es": "Está en el sitio Avancarga",
+  "it": "È sul sito Avancarica",
+  "pt": "Está no site Antecarga"
+ },
+ "Muzzle-loading site": {
+  "de": "Website Vorderlader",
+  "es": "Sitio Avancarga",
+  "it": "Sito Avancarica",
+  "pt": "Site Antecarga"
+ },
+ "Install the ": {
+  "de": "Die App ",
+  "es": "Instalar la aplicación ",
+  "it": "Installare l’app ",
+  "pt": "Instalar a aplicação "
+ },
+ " app": {
+  "de": " installieren",
+  "es": " ",
+  "it": " ",
+  "pt": " "
+ },
+ "Tap Safari’s ": {
+  "de": "Tippen Sie in Safari auf ",
+  "es": "Toque en Safari el botón ",
+  "it": "Tocchi in Safari il pulsante ",
+  "pt": "Toque no Safari no botão "
+ },
+ " button ": {
+  "de": " ",
+  "es": " ",
+  "it": " ",
+  "pt": " "
+ },
+ " (at the bottom of the screen on iPhone, at the top on iPad).": {
+  "de": " (unten am Bildschirm beim iPhone, oben beim iPad).",
+  "es": " (abajo en la pantalla en el iPhone, arriba en el iPad).",
+  "it": " (in basso sullo schermo su iPhone, in alto su iPad).",
+  "pt": " (em baixo no ecrã no iPhone, em cima no iPad)."
+ },
+ "Scroll down and tap ": {
+  "de": "Nach unten scrollen und tippen auf ",
+  "es": "Baje y toque ",
+  "it": "Scorra in basso e tocchi ",
+  "pt": "Desça e toque em "
+ },
+ "Add to Home Screen": {
+  "de": "Zum Home-Bildschirm",
+  "es": "Añadir a pantalla de inicio",
+  "it": "Aggiungi alla schermata Home",
+  "pt": "Adicionar ao ecrã principal"
+ },
+ ".": {
+  "de": ".",
+  "es": ".",
+  "it": ".",
+  "pt": "."
+ },
+ "Tap ": {
+  "de": "Tippen Sie auf ",
+  "es": "Toque ",
+  "it": "Tocchi ",
+  "pt": "Toque em "
+ },
+ "Add": {
+  "de": "Hinzufügen",
+  "es": "Añadir",
+  "it": "Aggiungi",
+  "pt": "Adicionar"
+ },
+ ": the ": {
+  "de": ": Das Symbol ",
+  "es": ": el icono ",
+  "it": ": l’icona ",
+  "pt": ": o ícone "
+ },
+ " icon appears on your home screen.": {
+  "de": " erscheint auf Ihrem Home-Bildschirm.",
+  "es": " aparece en la pantalla de inicio.",
+  "it": " appare nella schermata Home.",
+  "pt": " aparece no ecrã principal."
+ },
+ "No Share button? Open this page in Safari.": {
+  "de": "Kein Teilen-Button? Öffnen Sie diese Seite in Safari.",
+  "es": "¿No hay botón Compartir? Abra esta página en Safari.",
+  "it": "Nessun pulsante Condividi? Apra questa pagina in Safari.",
+  "pt": "Não há botão Partilhar? Abra esta página no Safari."
+ },
+ "Full instructions (in French) ↗": {
+  "de": "Vollständige Anleitung (auf Französisch) ↗",
+  "es": "Instrucciones completas (en francés) ↗",
+  "it": "Istruzioni complete (in francese) ↗",
+  "pt": "Instruções completas (em francês) ↗"
+ }
+}

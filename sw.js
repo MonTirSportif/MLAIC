@@ -1,6 +1,6 @@
 /* MonTirSportif – site MLAIC : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-mlaic-2026-12-24-comptage';
+var VERSION = 'mts-mlaic-2026-12-24-langues';
 var PARTAGE = [
   "https://pistol.montirsportif.com/css/mts-commun.css",
   "https://pistol.montirsportif.com/js/footer-commun.js",
@@ -43,6 +43,36 @@ var PRECACHE = PARTAGE.concat([
   "epreuve-manton.html",
   "epreuve-lorenzoni.html",
   "offline.html",
+  "en/",
+  "en/minuterie.html",
+  "en/carnet-de-match.html",
+  "en/commandements.html",
+  "en/offline.html",
+  "de/",
+  "de/minuterie.html",
+  "de/carnet-de-match.html",
+  "de/commandements.html",
+  "de/offline.html",
+  "es/",
+  "es/minuterie.html",
+  "es/carnet-de-match.html",
+  "es/commandements.html",
+  "es/offline.html",
+  "it/",
+  "it/minuterie.html",
+  "it/carnet-de-match.html",
+  "it/commandements.html",
+  "it/offline.html",
+  "pt/",
+  "pt/minuterie.html",
+  "pt/carnet-de-match.html",
+  "pt/commandements.html",
+  "pt/offline.html",
+  "js/i18n-en.js?v=20261224lang1",
+  "js/i18n-de.js?v=20261224lang1",
+  "js/i18n-es.js?v=20261224lang1",
+  "js/i18n-it.js?v=20261224lang1",
+  "js/i18n-pt.js?v=20261224lang1",
   "img/icones.svg",
   "css/site.css?v=20261217mlaic1",
   "fonts/barlow-condensed-latin-600-normal.woff2",
@@ -57,11 +87,11 @@ var PRECACHE = PARTAGE.concat([
   "img/picto-mlaic.webp",
   "img/favicon-mlaic.png",
   "img/favicon-mlaic.svg",
-  "js/listen.js",
-  "js/nav.js?v=20261224mlaic1",
-  "js/search.js?v=20261217mlaic1",
+  "js/listen.js?v=20261224lang1",
+  "js/nav.js?v=20261224lang1",
+  "js/search.js?v=20261224lang1",
   "js/search-index.js",
-  "js/share.js?v=20261217mlaic1",
+  "js/share.js?v=20261224lang1",
   "manifest.webmanifest"
 ]);
 
@@ -101,7 +131,8 @@ self.addEventListener('fetch', function (e) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () {
-      return fromCache(req).then(function (r) { return r || caches.match('offline.html'); });
+      return fromCache(req).then(function (r) { if (r) return r;
+        var l = /\/(en|de|es|it|pt)\//.exec(url.pathname); return caches.match(l ? l[1] + '/offline.html' : 'offline.html'); });
     }));
     return;
   }

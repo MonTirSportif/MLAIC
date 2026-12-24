@@ -1,11 +1,28 @@
+/* Langue de la page : les pages anglaises (dossier en/, <html lang="en">) affichent l'interface en anglais. */
+window.MTS_LANG = ((/^(en|es|de|it|pt)\b/i.exec(document.documentElement.getAttribute('lang') || '') || [''])[0] || 'fr').toLowerCase();
+window.MTS_ES = window.MTS_LANG === 'es';
+window.MTS_IT = window.MTS_LANG === 'it';
+window.MTS_IT_SITES = /^(sq|rifle|pistol|prep|iau|secu|mlaic|guide)$/;
+window.MTS_PT = window.MTS_LANG === 'pt';
+/* Sites qui ont déjà leur version portugaise (pt/) : les autres gardent l’anglais. */
+window.MTS_PT_SITES = /^(sq|rifle|pistol|prep|iau|secu|mlaic|guide)$/;
+function MTS_SD(s) { return !window.MTS_EN ? '' : (window.MTS_IT && !window.MTS_IT_SITES.test(s)) || (window.MTS_PT && !window.MTS_PT_SITES.test(s)) ? 'en/' : window.MTS_DIR; }
+window.MTS_DE = window.MTS_LANG === 'de';
+/* Les pages espagnoles (es/) et allemandes (de/) suivent le chemin des pages anglaises ; js/i18n-<langue>.js donne les textes de l’interface. */
+window.MTS_EN = window.MTS_LANG !== 'fr';
+window.MTS_DIR = window.MTS_PT ? 'pt/' : window.MTS_IT ? 'it/' : window.MTS_ES ? 'es/' : window.MTS_DE ? 'de/' : 'en/';
+function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD(en) : en) : window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD(en) : en) : window.MTS_ES ? (window.MTS_ESD ? window.MTS_ESD(en) : en) : window.MTS_DE ? (window.MTS_DED ? window.MTS_DED(en) : en) : window.MTS_EN ? en : fr; }
+
 /* MonTirSportif – navigation : menu ☰ sur mobile, fil d'Ariane, bouton « haut de page » */
 (function () {
   var me = document.currentScript || document.querySelector('script[src$="js/nav.js"]');
-  var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  var EN = window.MTS_EN;
+  var root = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  var base = EN && root ? root + window.MTS_DIR : root;
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  function rel(p) { return base + p; }
+  function rel(p) { return (/^(img|css|js|fonts)\//.test(p) ? root : base) + p; }
 
   var P = {
     menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
@@ -51,6 +68,8 @@
     'epreuve-manton.html': ['Manton', 'epreuves.html'],
     'epreuve-lorenzoni.html': ['Lorenzoni', 'epreuves.html']
   };
+  /* titres des pages traduites : js/i18n-<langue>.js */
+  if (EN && window.MTS_TT) for (var _k in T) if (window.MTS_TT[_k]) T[_k][0] = window.MTS_TT[_k];
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
 
   var css = '' +
@@ -79,7 +98,16 @@
     '.mnav h4{margin:1rem 0 .3rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut,#667)}' +
     '@media (max-width:1000px){header #nav{display:none!important}.burger{display:inline-flex}}' +
     'body.mnav-open{overflow:hidden}' +
-    '@media print{.crumbs,.burger,.mnav,.totop{display:none!important}}';
+    '@media print{.crumbs,.burger,.mnav,.totop{display:none!important}}' +
+    /* choix de la langue */
+    '.lang-sw{position:relative;flex:none;margin-left:.4rem}' +
+    '.lang-sw>button{display:inline-flex;align-items:center;gap:.25rem;height:34px;padding:0 .35rem;border:1px solid var(--line,#d5d9e0);border-radius:8px;background:var(--card,#fff);cursor:pointer;color:inherit;font:inherit;font-size:.7rem}' +
+    '.lang-sw>button:hover,.lang-sw>button:focus-visible{border-color:var(--acc,#e0601f)}' +
+    '.lang-sw .lf{display:inline-flex;width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)}.lang-sw svg{width:100%;height:100%;display:block}' +
+    '.lang-sw ul{position:absolute;right:0;top:calc(100% + 4px);z-index:60;list-style:none;margin:0;padding:.3rem;min-width:9.5rem;background:var(--card,#fff);border:1px solid var(--line,#d5d9e0);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}' +
+    '.lang-sw ul[hidden]{display:none}.lang-sw li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .55rem;border-radius:6px;color:inherit;text-decoration:none;font-size:.92rem}' +
+    '.lang-sw li a:hover,.lang-sw li a:focus-visible{background:var(--bg2,#f1f3f6)}.lang-sw li a[aria-current]{font-weight:700}' +
+    'html.mts-big .lang-sw .lf{width:32px;height:21px}html.mts-big .lang-sw>button{height:40px}@media print{.lang-sw{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- Fil d'Ariane + bouton Retour vers la page parente ---------- */
@@ -90,10 +118,10 @@
     var chain = [], k = key, guard = 0;
     while (k && T[k] && guard++ < 8) { chain.unshift(k); k = T[k][1]; }
     var d = document.createElement('div');
-    d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', "Fil d'Ariane");
+    d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', MTS_L("Fil d'Ariane", 'Breadcrumb'));
     /* site où l'on est + changement de site */
-    var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Changer de site');
-    sw.innerHTML = '<a href="' + 'https://guide.montirsportif.com/' + ((document.documentElement.lang || 'fr').slice(0, 2) === 'fr' ? '' : (document.documentElement.lang || 'fr').slice(0, 2) + '/') + '" title="' + ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' }[(document.documentElement.lang || 'fr').slice(0, 2)] || 'Le guide') + '"><img class="sw-ico" src="https://guide.montirsportif.com/img/coeur.png" alt="">' + ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' }[(document.documentElement.lang || 'fr').slice(0, 2)] || 'Le guide') + '</a><span class="on" aria-current="true" title="Vous êtes sur le site Armes anciennes (MLAIC)"><img class="sw-ico" src="' + rel('img/picto-mlaic.webp') + '" alt="">Armes anciennes</span><a href="https://pistol.montirsportif.com/" title="Aller sur le site Pistolet"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">Pistolet</a><a href="https://prep.montirsportif.com/" title="Aller sur le site Préparation du tireur"><img class="sw-ico" src="' + rel('img/picto-prep.png') + '" alt="">Préparation</a><a href="https://rifle.montirsportif.com/" title="Aller sur le site Carabine"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">Carabine</a><a href="https://edt.montirsportif.com/" title="Aller sur le site École de tir"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">École de tir</a><a href="https://sq.montirsportif.com/" title="Aller sur SQ (cible électronique Sport Quantum)"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="Aller sur le site Thot"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="Aller sur le site TAR (Tir aux Armes Réglementaires)"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://club.montirsportif.com/" title="Aller sur le site Club (la vie du club)"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="Aller sur le site Actu (l’actualité du tir sportif)"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
+    var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', MTS_L('Changer de site', 'Change site'));
+    sw.innerHTML = '<span class="on" aria-current="true" title="' + MTS_L('Vous êtes sur le site Armes anciennes (MLAIC)', 'You are on the Muzzle-loading site') + '"><img class="sw-ico" src="' + rel('img/picto-mlaic.webp') + '" alt="">' + MTS_L('Armes anciennes', 'Muzzle-loading site') + '</span>';
     d.appendChild(sw);
     var s0 = document.createElement('span'); s0.className = 'sep'; s0.textContent = '›'; d.appendChild(s0);
     chain.forEach(function (c, i) {
@@ -107,7 +135,7 @@
     if (hero) { hero.insertBefore(d, hero.firstChild); return; }
     back.parentNode.insertBefore(d, back);
     var parent = T[key][1];
-    if (parent) { back.href = rel(parent); back.title = 'Retour : ' + T[parent][0]; }
+    if (parent) { back.href = rel(parent); back.title = MTS_L('Retour : ', 'Back: ') + T[parent][0]; }
   }
 
   /* ---------- Menu ☰ (téléphone et tablette) ---------- */
@@ -126,10 +154,10 @@
       m.appendChild(a); return a;
     }
     function h(t) { var e = document.createElement('h4'); e.textContent = t; m.appendChild(e); }
-    add(rel('index.html'), ico('home') + 'Accueil');
+    add(rel('index.html'), ico('home') + MTS_L('Accueil', 'Home'));
     Array.prototype.forEach.call(nav.children, function (el) {
       if (el.tagName === 'A') {
-        if (el.textContent.trim() === 'Accueil' || /^https?:/.test(el.getAttribute('href'))) return;
+        if (/^(Accueil|Home)$/.test(el.textContent.trim()) || /^https?:/.test(el.getAttribute('href'))) return;
         add(el.getAttribute('href'), el.innerHTML);
       } else if (el.tagName === 'BUTTON' && el.getAttribute('aria-controls')) {
         var mm = document.getElementById(el.getAttribute('aria-controls')); if (!mm) return;
@@ -140,17 +168,18 @@
         });
       }
     });
-    h('Se repérer');
-    add(rel('c-est-nouveau.html'), ico('star') + "C'est nouveau");
-    add(rel('plan-du-site.html'), ico('map') + 'Plan du site');
-    h('Aussi chez MonTirSportif');
-    [['https://guide.montirsportif.com/' + ((document.documentElement.lang || 'fr').slice(0, 2) === 'fr' ? '' : (document.documentElement.lang || 'fr').slice(0, 2) + '/'), ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' }[(document.documentElement.lang || 'fr').slice(0, 2)] || 'Le guide') + ' ↗'], ['https://pistol.montirsportif.com/', 'Le site Pistolet ↗'], ['https://rifle.montirsportif.com/', 'Le site Carabine ↗'], ['https://edt.montirsportif.com/', 'Le site École de tir ↗'], ['https://sq.montirsportif.com/', 'SQ ↗'], ['https://thot.montirsportif.com/', 'Le site Thot ↗'], ['https://tar.montirsportif.com/', 'Le site TAR ↗'], ['https://club.montirsportif.com/', 'Le site Club ↗'], ['https://actu.montirsportif.com/', 'Le site Actu ↗']].forEach(function (x) { var l = add(x[0], x[1]); l.target = '_blank'; l.rel = 'noopener'; });
+    h(MTS_L('Se repérer', 'Find your way'));
+    add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
+    h(MTS_L('Aussi chez MonTirSportif', 'More from MonTirSportif'));
+    [['guide', ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' })[window.MTS_LANG], 1], ['pistol', MTS_L('Pistolet', 'Pistol'), 1], ['prep', MTS_L('Préparation', 'Preparation'), 1], ['rifle', MTS_L('Carabine', 'Rifle'), 1], ['sq', 'SQ', 1], ['iau', MTS_L('Arbalète', 'Crossbow'), 1], ['secu', MTS_L('Sécurité', 'Safety'), 1], ['handi', 'Handi', 0], ['club', 'Club', 0], ['prov', 'Prov', 0], ['actu', 'Actu', 0]].forEach(function (s) {
+      var a = add('https://' + s[0] + '.montirsportif.com/' + (EN && s[2] ? window.MTS_DIR : ''), s[1] + ' ↗'); a.target = '_blank'; a.rel = 'noopener';
+    });
     document.body.appendChild(m);
 
     function place() { var r = document.querySelector('header').getBoundingClientRect(); m.style.top = Math.max(0, r.bottom) + 'px'; }
     function open(o) {
       m.hidden = !o; b.setAttribute('aria-expanded', String(o));
-      b.innerHTML = o ? ico('close') + '<span class="bl">Fermer</span>' : ico('menu') + '<span class="bl">Menu</span>';
+      b.innerHTML = o ? ico('close') + '<span class="bl">' + MTS_L('Fermer', 'Close') + '</span>' : ico('menu') + '<span class="bl">Menu</span>';
       document.body.classList.toggle('mnav-open', o); if (o) place();
     }
     b.addEventListener('click', function (e) { e.stopPropagation(); open(m.hidden); });
@@ -164,7 +193,7 @@
     var t = document.querySelector('.totop');
     if (!t) {
       t = document.createElement('button'); t.type = 'button'; t.className = 'totop';
-      t.setAttribute('aria-label', 'Revenir en haut de la page'); t.title = 'Haut de page'; t.textContent = '↑';
+      t.setAttribute('aria-label', MTS_L('Revenir en haut de la page', 'Back to the top of the page')); t.title = MTS_L('Haut de page', 'Top of page'); t.textContent = '↑';
       document.body.appendChild(t);
     }
     t.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -191,12 +220,45 @@
       items.forEach(function (li, i) { if (i >= 3) li.classList.add('somm-hide'); });
       var b = document.createElement('button'); b.type = 'button'; b.className = 'somm-btn';
       var n = items.length - 3;
-      var lab = function () { b.textContent = s.classList.contains('somm-open') ? 'Voir moins ▲' : 'Voir plus (' + n + ') ▼'; b.setAttribute('aria-expanded', s.classList.contains('somm-open') ? 'true' : 'false'); };
+      var lab = function () { b.textContent = s.classList.contains('somm-open') ? MTS_L('Voir moins ▲', 'Show less ▲') : MTS_L('Voir plus (', 'Show more (') + n + ') ▼'; b.setAttribute('aria-expanded', s.classList.contains('somm-open') ? 'true' : 'false'); };
       b.addEventListener('click', function () { s.classList.toggle('somm-open'); lab(); });
       lab(); s.appendChild(b);
     });
   }
-  function init() { crumbs(); burger(); totop(); sommMore(); }
+  /* ---------- Choix de la langue (FR / EN), si la page existe dans l'autre langue ---------- */
+  function langSw() {
+    var bar = document.querySelector('header .bar');
+    if (!bar || bar.querySelector('.lang-sw')) return;
+    var cur = window.MTS_LANG || 'fr';
+    var has = function (l) { return l === cur || !!document.querySelector('link[rel="alternate"][hreflang="' + l + '"]'); };
+    var page = key === 'index.html' ? '' : key;
+    var FFR = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>';
+    var FGB = '<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><clipPath id="mts-gb"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath><path d="M0,0 v40 h60 v-40 z" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#mts-gb)" stroke="#C8102E" stroke-width="5"/><path d="M30,0 v40 M0,20 h60" stroke="#fff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#C8102E" stroke-width="7"/></svg>';
+    var FES = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>';
+    var FIT = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>';
+    var FDE = '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>';
+    var FPT = '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#DA291C"/><rect width="1.2" height="2" fill="#046A38"/><circle cx="1.2" cy="1" r=".38" fill="#FFE900"/><circle cx="1.2" cy="1" r=".24" fill="#DA291C"/><circle cx="1.2" cy="1" r=".15" fill="#fff"/></svg>';
+    var L = [['fr', 'Français', 'Version française', FFR], ['en', 'English', 'English version', FGB], ['es', 'Español', 'Versión en español', FES], ['it', 'Italiano', 'Versione italiana', FIT], ['de', 'Deutsch', 'Deutsche Version', FDE], ['pt', 'Português', 'Versão em português', FPT]].filter(function (x) { return has(x[0]); });
+    if (L.length < 2) return;
+    var d = document.createElement('span'); d.className = 'lang-sw';
+    var c = L.filter(function (x) { return x[0] === cur; })[0] || L[0];
+    var lab = MTS_L('Langue', 'Language');
+    d.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="' + lab + ' : ' + c[1] + '" title="' + lab + '"><span class="lf">' + c[3] + '</span><span aria-hidden="true">▾</span></button>' +
+      '<ul hidden>' + L.map(function (x) {
+        var inner = '<span class="lf">' + x[3] + '</span>' + x[1];
+        if (x[0] === cur) return '<li><a href="#" aria-current="true" lang="' + x[0] + '">' + inner + '</a></li>';
+        return '<li><a href="' + root + (x[0] === 'fr' ? '' : x[0] + '/') + page + '" hreflang="' + x[0] + '" lang="' + x[0] + '" title="' + x[2] + '">' + inner + '</a></li>';
+      }).join('') + '</ul>';
+    var btn = d.querySelector('button'), menu = d.querySelector('ul');
+    var setOpen = function (o) { menu.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { menu.style.left = ''; menu.style.right = ''; if (menu.getBoundingClientRect().left < 8) { menu.style.right = 'auto'; menu.style.left = '0'; } } };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(menu.hidden); if (!menu.hidden) { var f = menu.querySelector('a:not([aria-current])'); if (f) f.focus(); } });
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) setOpen(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    d.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; if (a.hasAttribute('aria-current')) { e.preventDefault(); setOpen(false); return; } if (location.hash) { e.preventDefault(); location.href = a.href + location.hash; } });
+    bar.insertBefore(d, bar.querySelector('.srch-btn') || null);
+  }
+
+  function init() { crumbs(); burger(); totop(); sommMore(); langSw(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
@@ -228,8 +290,8 @@
     document.documentElement.classList.toggle('mts-big', v);
     Array.prototype.forEach.call(document.querySelectorAll('.big-btn'), function (b) {
       b.setAttribute('aria-pressed', v ? 'true' : 'false');
-      b.title = v ? 'Revenir à l’affichage normal' : 'Grand affichage : texte et boutons plus grands';
-      b.querySelector('span').textContent = v ? 'Affichage normal' : 'Grand affichage';
+      b.title = v ? MTS_L('Revenir à l’affichage normal', 'Back to normal display') : MTS_L('Grand affichage : texte et boutons plus grands', 'Large display: bigger text and buttons');
+      b.querySelector('span').textContent = v ? MTS_L('Affichage normal', 'Normal display') : MTS_L('Grand affichage', 'Large display');
     });
     try { document.dispatchEvent(new CustomEvent('mts-big', { detail: v })); } catch (e) {}
   }
@@ -240,7 +302,7 @@
     var bar = document.querySelector('header .bar');
     if (!bar || bar.querySelector('.big-btn')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'big-btn';
-    b.innerHTML = '<b aria-hidden="true">A+</b><span>Grand affichage</span>';
+    b.innerHTML = '<b aria-hidden="true">A+</b><span>' + MTS_L('Grand affichage', 'Large display') + '</span>';
     b.addEventListener('click', function () { window.mtsBig.set(!get()); });
     bar.insertBefore(b, bar.querySelector('.burger') || bar.querySelector('.srch-btn') || null);
     apply(get());
@@ -255,20 +317,26 @@
   var GL = (document.documentElement.lang || 'fr').slice(0, 2);
   var S = [
     ['guide', ({ fr: 'Le guide', en: 'The guide', de: 'Wegweiser', es: 'La guía', it: 'La guida', pt: 'O guia' })[GL] || 'Le guide', ({ fr: 'Toutes les pages de tous les sites', en: 'All the pages of all the sites', de: 'Alle Seiten aller Websites', es: 'Todas las páginas de todos los sitios', it: 'Tutte le pagine di tutti i siti', pt: 'Todas as páginas de todos os sites' })[GL] || 'Toutes les pages de tous les sites', 'picto-guide.png'],
-    ['pistol', 'Pistolet', 'Pistolet ISSF', 'picto-pistolet-fftir.png'],
-    ['prep', 'Préparation', 'La préparation du tireur', 'picto-prep.png'],
-    ['rifle', 'Carabine', 'Carabine ISSF', 'picto-carabine-fftir.png'],
-    ['edt', 'École de tir', 'Les jeunes de 7 à 14 ans', 'fftir-ecole-de-tir.png'],
-    ['sq', 'SQ', 'Cible électronique Sport Quantum', 'picto-sq.png'],
-    ['tar', 'TAR', 'Tir aux armes réglementaires', 'picto-tar-fftir.png'],
-    ['handi', 'Handi', 'Handi-tir et para-tir', 'picto-handy.png'],
-    ['juge', 'Juge', 'Le juge-arbitre', 'picto-juge.png'],
-    ['qcm', 'QCM', 'Les QCM du tir sportif', 'picto-qcm.png'],
-    ['secu', 'Sécurité', 'Les règles de sécurité', 'picto-secu.png'],
-    ['club', 'Club', 'La vie du club', 'picto-club.png'], ['iau', 'Arbalète', 'L’arbalète IAU : match et field', 'picto-arbalete.png'], ['mlaic', 'Armes anciennes', 'Le tir aux armes anciennes (MLAIC)', 'picto-mlaic.png'], ['prov', 'Prov', 'Les matchs en Provence', 'picto-prov.png'],
-    ['thot', 'Thot', 'Le dieu égyptien de l’écriture', 'picto-thot.png'],
-    ['actu', 'Actu', 'L’actualité du tir sportif', 'picto-actu.png']
+    ['pistol', MTS_L('Pistolet', 'Pistol'), MTS_L('Pistolet ISSF', 'ISSF pistol (in French)'), 'picto-pistolet-fftir.png'],
+    ['prep', MTS_L('Préparation', 'Preparation'), MTS_L('La préparation du tireur', 'Shooter preparation (in French)'), 'picto-prep.png'],
+    ['rifle', MTS_L('Carabine', 'Rifle'), MTS_L('Carabine ISSF', 'ISSF rifle'), 'picto-carabine-fftir.png'],
+    ['edt', MTS_L('École de tir', 'Shooting School'), MTS_L('Les jeunes de 7 à 14 ans', 'Young shooters aged 7 to 14 (in French)'), 'fftir-ecole-de-tir.png'],
+    ['sq', 'SQ', MTS_L('Cible électronique Sport Quantum', 'Sport Quantum electronic target'), 'picto-sq.png'],
+    ['tar', 'TAR', MTS_L('Tir aux armes réglementaires', 'Service arms shooting (in French)'), 'picto-tar-fftir.png'],
+    ['handi', 'Handi', MTS_L('Handi-tir et para-tir', 'Disability and para shooting (in French)'), 'picto-handy.png'],
+    ['juge', 'Juge', MTS_L('Le juge-arbitre', 'Refereeing (in French)'), 'picto-juge.png'],
+    ['qcm', 'QCM', MTS_L('Les QCM du tir sportif', 'Quizzes (in French)'), 'picto-qcm.png'],
+    ['secu', MTS_L('Sécurité', 'Safety'), MTS_L('Les règles de sécurité', 'Safety rules'), 'picto-secu.png'],
+    ['club', 'Club', MTS_L('La vie du club', 'Club life (in French)'), 'picto-club.png'], ['iau', MTS_L('Arbalète', 'Crossbow'), MTS_L('L’arbalète IAU : match et field', 'IAU crossbow: match and field'), 'picto-arbalete.png'], ['mlaic', ({ en: 'Muzzle-loading', de: 'Vorderlader', es: 'Avancarga', it: 'Avancarica', pt: 'Antecarga' })[GL] || 'Armes anciennes', ({ en: 'Shooting with historic firearms', de: 'Schießen mit historischen Waffen', es: 'Tiro con armas antiguas', it: 'Tiro con armi antiche', pt: 'Tiro com armas antigas' })[GL] || 'Le tir aux armes anciennes (MLAIC)', 'picto-mlaic.png'], ['prov', 'Prov', MTS_L('Les matchs en Provence', 'Matches in Provence (in French)'), 'picto-prov.png'],
+    ['thot', 'Thot', MTS_L('Le dieu égyptien de l’écriture', 'The Egyptian god of writing (in French)'), 'picto-thot.png'],
+    ['actu', 'Actu', MTS_L('L’actualité du tir sportif', 'Sport shooting news (in French)'), 'picto-actu.png']
   ];
+  /* Hors français : les sites traduits (dossiers en/, de/, es/, it/, pt/) d'abord, puis, sous un intertitre, ceux en français seulement.
+     Un site nouvellement traduit s'ajoute dans TRADUIT. */
+  var TRADUIT = /^(guide|pistol|prep|rifle|sq|iau|secu|mlaic)$/;
+  var SEP = ({ en: 'In French only', de: 'Nur auf Französisch', es: 'Solo en francés', it: 'Solo in francese', pt: 'Só em francês' })[GL] || '';
+  if (SEP) S = S.filter(function (s) { return TRADUIT.test(s[0]); }).concat(S.filter(function (s) { return !TRADUIT.test(s[0]); }));
+  function urlSite(id) { return 'https://' + id + '.montirsportif.com/' + (SEP && TRADUIT.test(id) ? GL + '/' : ''); }
   if (!document.getElementById('mts-sitesw-css')) {
     var st = document.createElement('style'); st.id = 'mts-sitesw-css';
     st.textContent =
@@ -284,6 +352,7 @@
       '.site-dd li span.cur{background:var(--bg2,#f4f6f8);font-weight:700}' +
       '.site-dd li small{display:block;color:var(--mut,#5a6676);font-size:.8em;font-weight:400}' +
       '.site-dd li .sw-ico{width:26px;height:26px;background:#fff;border:1px solid var(--line,#d5dbe3)}' +
+      '.site-dd li.sep{margin-top:.4rem;padding:.55rem .6rem .25rem;border-top:1px solid var(--line,#d5dbe3);color:var(--txt,#1b2430)!important;opacity:1;font-size:.85em;font-weight:700}' +
       '.site-dd li .ok{margin-left:auto;color:var(--acc,#e0601f)}' +
       '@media print{.site-dd ul{display:none!important}}';
     document.head.appendChild(st);
@@ -301,12 +370,15 @@
     var cur = current(sw), c = S.filter(function (s) { return s[0] === cur; })[0] || S[0];
     var dd = document.createElement('span'); dd.className = 'site-dd';
     var id = 'site-dd-list';
-    var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="Changer de site MonTirSportif">' +
-      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">Site ' + c[1] + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="Les sites MonTirSportif">';
+    var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + MTS_L('Changer de site MonTirSportif', 'Change MonTirSportif site') + '">' +
+      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_PT ? 'Site ' : window.MTS_IT ? 'Sito ' : window.MTS_ES ? 'Sitio ' : window.MTS_DE ? 'Website ' : MTS_L('Site ', '')) + c[1] + ((window.MTS_PT || window.MTS_IT || window.MTS_ES || window.MTS_DE) ? '' : MTS_L('', ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'MonTirSportif sites') + '">';
+    var sep = false;
     S.forEach(function (s) {
-      var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
+      if (SEP && !sep && !TRADUIT.test(s[0])) { sep = true; h += '<li class="sep">' + SEP + '</li>'; }
+      var desc = SEP ? s[2].replace(/\s*\([^)]*\)\s*$/, '') : s[2];
+      var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + desc + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="' + (s[0] === 'guide' ? 'https://guide.montirsportif.com/' + (GL === 'fr' ? '' : GL + '/') : 'https://' + s[0] + '.montirsportif.com/') + '">' + inner + '</a></li>';
+                        : '<li><a href="' + urlSite(s[0]) + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
@@ -331,7 +403,7 @@
 (function () {
   var T = window.MTS_T || {}, key = window.MTS_KEY || '', base = window.MTS_BASE || '';
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  var FK = 'mts-fav';
+  var FK = window.MTS_PT ? 'mts-fav-pt' : window.MTS_IT ? 'mts-fav-it' : window.MTS_DE ? 'mts-fav-de' : window.MTS_EN ? 'mts-fav-en' : 'mts-fav';
   var SKIP = /^(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
 
   var st = document.createElement('style'); st.id = 'mts-navplus-css';
@@ -372,9 +444,9 @@
     var sib = Object.keys(T).filter(function (k) { return T[k][1] === par && k.indexOf('#') < 0 && !SKIP.test(k); });
     var i = sib.indexOf(key); if (i < 0 || sib.length < 2) return;
     var p = sib[i - 1], n = sib[i + 1]; if (!p && !n) return;
-    var nav = document.createElement('nav'); nav.className = 'mts-pn'; nav.setAttribute('aria-label', 'Pages voisines');
-    nav.innerHTML = (p ? '<a class="pv" href="' + base + p + '"><small>← Page précédente</small><b>' + esc(T[p][0]) + '</b></a>' : '') +
-      (n ? '<a class="nx" href="' + base + n + '"><small>Page suivante →</small><b>' + esc(T[n][0]) + '</b></a>' : '');
+    var nav = document.createElement('nav'); nav.className = 'mts-pn'; nav.setAttribute('aria-label', MTS_L('Pages voisines', 'Neighbouring pages'));
+    nav.innerHTML = (p ? '<a class="pv" href="' + base + p + '"><small>' + MTS_L('← Page précédente', '← Previous page') + '</small><b>' + esc(T[p][0]) + '</b></a>' : '') +
+      (n ? '<a class="nx" href="' + base + n + '"><small>' + MTS_L('Page suivante →', 'Next page →') + '</small><b>' + esc(T[n][0]) + '</b></a>' : '');
     var ps = main.querySelector('.print-src'); main.insertBefore(nav, ps || null);
   }
 
@@ -385,8 +457,8 @@
   function syncBtn() {
     var b = document.querySelector('.fav-btn'); if (!b) return; var on = isFav();
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.innerHTML = (on ? '★' : '☆') + '<span>' + (on ? 'Dans mes pages' : 'Mes pages') + '</span>';
-    b.title = on ? 'Retirer cette page de « Mes pages »' : 'Ajouter cette page à « Mes pages » (enregistré sur cet appareil)';
+    b.innerHTML = (on ? '★' : '☆') + '<span>' + (on ? MTS_L('Dans mes pages', 'In my pages') : MTS_L('Mes pages', 'My pages')) + '</span>';
+    b.title = on ? MTS_L('Retirer cette page de « Mes pages »', 'Remove this page from “My pages”') : MTS_L('Ajouter cette page à « Mes pages » (enregistré sur cet appareil)', 'Add this page to “My pages” (saved on this device)');
   }
   function toggle() {
     var l = favs(), i = -1; l.forEach(function (f, j) { if (f.u === key) i = j; });
@@ -396,13 +468,13 @@
   var pan = null;
   function render() {
     if (!pan) return; var l = favs(), ul = pan.querySelector('ul'), n = pan.querySelector('.fp-n');
-    ul.innerHTML = l.map(function (f, j) { return '<li><a href="' + base + f.u + '">★ ' + esc(f.t) + '</a><button type="button" data-i="' + j + '" aria-label="Retirer ' + esc(f.t) + '">×</button></li>'; }).join('');
-    n.textContent = l.length ? 'Enregistré sur cet appareil, pour ce site.' : 'Aucune page pour l’instant. Touchez ☆ Mes pages en haut d’une page pour l’ajouter ici.';
+    ul.innerHTML = l.map(function (f, j) { return '<li><a href="' + base + f.u + '">★ ' + esc(f.t) + '</a><button type="button" data-i="' + j + '" aria-label="' + MTS_L('Retirer ', 'Remove ') + esc(f.t) + '">×</button></li>'; }).join('');
+    n.textContent = l.length ? MTS_L('Enregistré sur cet appareil, pour ce site.', 'Saved on this device, for this site.') : MTS_L('Aucune page pour l’instant. Touchez ☆ Mes pages en haut d’une page pour l’ajouter ici.', 'No pages yet. Tap ☆ My pages at the top of a page to add it here.');
   }
   function openPan() {
     if (!pan) {
-      pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', 'Mes pages');
-      pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="Fermer">×</button><h2>★ Mes pages</h2><ul></ul><p class="fp-n"></p></div>';
+      pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', MTS_L('Mes pages', 'My pages'));
+      pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="' + MTS_L('Fermer', 'Close') + '">×</button><h2>★ ' + MTS_L('Mes pages', 'My pages') + '</h2><ul></ul><p class="fp-n"></p></div>';
       pan.addEventListener('click', function (e) {
         var rm = e.target.closest('li button');
         if (rm) { var l = favs(); l.splice(+rm.dataset.i, 1); save(l); render(); syncBtn(); return; }
@@ -425,7 +497,7 @@
     }
     var fl = document.querySelector('footer .foot-links');
     if (fl && !fl.querySelector('.fav-open')) {
-      var a = document.createElement('a'); a.href = '#'; a.className = 'fav-open'; a.textContent = '★ Mes pages';
+      var a = document.createElement('a'); a.href = '#'; a.className = 'fav-open'; a.textContent = MTS_L('★ Mes pages', '★ My pages');
       a.addEventListener('click', function (e) { e.preventDefault(); openPan(); });
       fl.appendChild(document.createTextNode(' · ')); fl.appendChild(a);
     }
@@ -435,11 +507,11 @@
   function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   function tabs() {
     if (!standalone || document.querySelector('.mts-tabs')) return;
-    var t = document.createElement('nav'); t.className = 'mts-tabs'; t.setAttribute('aria-label', 'Navigation de l’appli');
+    var t = document.createElement('nav'); t.className = 'mts-tabs'; t.setAttribute('aria-label', MTS_L('Navigation de l’appli', 'App navigation'));
     t.innerHTML =
-      '<a href="' + base + '"' + (key === 'index.html' ? ' class="on" aria-current="page"' : '') + '>' + ico('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>') + 'Accueil</a>' +
-      '<button type="button" data-t="s">' + ico('<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>') + 'Rechercher</button>' +
-      '<button type="button" data-t="f">' + ico('<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>') + 'Mes pages</button>' +
+      '<a href="' + base + '"' + (key === 'index.html' ? ' class="on" aria-current="page"' : '') + '>' + ico('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>') + MTS_L('Accueil', 'Home') + '</a>' +
+      '<button type="button" data-t="s">' + ico('<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>') + MTS_L('Rechercher', 'Search') + '</button>' +
+      '<button type="button" data-t="f">' + ico('<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>') + MTS_L('Mes pages', 'My pages') + '</button>' +
       '<button type="button" data-t="m">' + ico('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + 'Menu</button>';
     t.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -453,7 +525,7 @@
   /* ---------- Repères hors connexion ---------- */
   function offline() {
     var d = document.getElementById('mts-offline');
-    if (!d) { d = document.createElement('div'); d.id = 'mts-offline'; d.setAttribute('role', 'status'); d.hidden = true; d.textContent = 'Hors connexion : les pages déjà enregistrées restent disponibles.'; document.body.appendChild(d); }
+    if (!d) { d = document.createElement('div'); d.id = 'mts-offline'; d.setAttribute('role', 'status'); d.hidden = true; d.textContent = MTS_L('Hors connexion : les pages déjà enregistrées restent disponibles.', 'Offline: pages already saved remain available.'); document.body.appendChild(d); }
     d.hidden = navigator.onLine !== false;
   }
   function planMarks() {
@@ -462,10 +534,10 @@
     var any = 0, n = links.length; if (!n) return;
     links.forEach(function (a) {
       caches.match(a.href.split('#')[0], { ignoreSearch: true }).then(function (r) {
-        if (r) { a.classList.add('mts-off-ok'); a.title = 'Disponible hors connexion sur cet appareil'; any++; }
+        if (r) { a.classList.add('mts-off-ok'); a.title = MTS_L('Disponible hors connexion sur cet appareil', 'Available offline on this device'); any++; }
         if (--n === 0 && any) {
           var h = document.querySelector('main h1');
-          if (h && !document.querySelector('.mts-off-legend')) { var p = document.createElement('p'); p.className = 'mts-off-legend'; p.innerHTML = '<span style="color:#1f7a3d;font-weight:700">✓</span> = page disponible hors connexion sur cet appareil.'; var hd = h.closest('.theme-head') || h.parentNode; hd.appendChild(p); }
+          if (h && !document.querySelector('.mts-off-legend')) { var p = document.createElement('p'); p.className = 'mts-off-legend'; p.innerHTML = '<span style="color:#1f7a3d;font-weight:700">✓</span> = ' + MTS_L('page disponible hors connexion sur cet appareil.', 'page available offline on this device.'); var hd = h.closest('.theme-head') || h.parentNode; hd.appendChild(p); }
         }
       });
     });
@@ -530,10 +602,18 @@
     var old = document.getElementById('mts-inst-aide'); if (old) { old.hidden = false; return; }
     var m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     var nom = m ? m.content : 'MonTirSportif';
-    var share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" style="vertical-align:-4px"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>';
+    var share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="' + MTS_L('Partager', 'Share') + '" style="vertical-align:-4px"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>';
     var d = document.createElement('div'); d.id = 'mts-inst-aide';
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mts-inst-t');
-    d.innerHTML = '<div class="ia-box"><button type="button" class="ia-x" aria-label="Fermer">×</button>' +
+    d.innerHTML = window.MTS_EN ? (window.MTS_UTR || String)(
+      '<div class="ia-box"><button type="button" class="ia-x" aria-label="Close">×</button>' +
+      '<h2 id="mts-inst-t">Install the ' + nom + ' app</h2>' +
+      '<ol><li>Tap Safari’s <b>Share</b> button ' + share + ' (at the bottom of the screen on iPhone, at the top on iPad).</li>' +
+      '<li>Scroll down and tap <b>Add to Home Screen</b>.</li>' +
+      '<li>Tap <b>Add</b>: the <b>' + nom + '</b> icon appears on your home screen.</li></ol>' +
+      '<p class="ia-n">No Share button? Open this page in Safari.</p>' +
+      '<p class="ia-n"><a href="' + GUIDE + '#iphone" target="_blank" rel="noopener">Full instructions (in French) ↗</a></p></div>') :
+      '<div class="ia-box"><button type="button" class="ia-x" aria-label="Fermer">×</button>' +
       '<h2 id="mts-inst-t">Installer l’appli ' + nom + '</h2>' +
       '<ol><li>Touchez le bouton <b>Partager</b> ' + share + ' de Safari (en bas de l’écran sur iPhone, en haut sur iPad).</li>' +
       '<li>Faites défiler et touchez <b>Sur l’écran d’accueil</b>.</li>' +
@@ -561,9 +641,9 @@
     var bar = document.querySelector('header .bar');
     if (!bar || bar.querySelector('.inst-btn')) return;
     b = document.createElement('button'); b.type = 'button'; b.className = 'inst-btn'; b.hidden = true;
-    b.title = 'Installer ce site comme une appli sur votre appareil (utilisable même sans réseau)';
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Installer l’appli</span>';
-    b.setAttribute('aria-label', 'Installer l’appli');
+    b.title = MTS_L('Installer ce site comme une appli sur votre appareil (utilisable même sans réseau)', 'Install this site as an app on your device (works even without a network)');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>' + MTS_L('Installer l’appli', 'Install the app') + '</span>';
+    b.setAttribute('aria-label', MTS_L('Installer l’appli', 'Install the app'));
     b.addEventListener('click', function () {
       if (evt) {
         evt.prompt();

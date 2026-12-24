@@ -3,7 +3,13 @@
 https://mlaic.montirsportif.com/ — le tir aux armes anciennes à poudre noire et les épreuves de la MLAIC
 (Muzzle Loaders Associations International Committee).
 
-**Site en français uniquement** pour l’instant : pas de dossiers /en/, /de/…, ni de liens hreflang.
+**Site en 6 langues** : le français est la référence, à la racine ; anglais, allemand, espagnol, italien et portugais dans `en/`, `de/`, `es/`, `it/`, `pt/`.
+
+- Les pages traduites sont écrites par `python3 outils/traduire.py` à partir des pages françaises : **ne jamais les modifier à la main**.
+- Après une modification d’une page française : `python3 outils/traduire.py --manque` liste les textes nouveaux ; les ajouter dans
+  `outils/textes.json` (pages) ou `outils/textes-outils.json` (messages du timer et du carnet), puis relancer `python3 outils/traduire.py`.
+- Le script écrit aussi `js/i18n-*.js` (interface, depuis `outils/interface.json`), `js/search-index-*.js`, les liens hreflang et `sitemap.xml`.
+- La page bensport n’est liée que depuis les pages françaises.
 
 Site statique construit sur le modèle du site QCM (lui-même issu de Juge, Pistolet et Handi), selon la
 [page Chartes](https://guide.montirsportif.com/chartes.html) : même feuille de style (`css/site.css`),

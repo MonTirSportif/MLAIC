@@ -77,3 +77,6 @@ def partage(path, kicker, lignes):
 
 
 partage(OUT + '/img/partage/index.jpg', 'MLAIC · ARMES ANCIENNES · MONTIRSPORTIF', ['Le tir aux armes anciennes'])
+for lg, k, ti in [('en', 'MUZZLE-LOADING', 'Muzzle-loading shooting'), ('de', 'VORDERLADER', 'Das Vorderladerschießen'), ('es', 'AVANCARGA', 'El tiro de avancarga'),
+                  ('it', 'AVANCARICA', 'Il tiro ad avancarica'), ('pt', 'ANTECARGA', 'O tiro de antecarga')]:
+    partage(OUT + '/img/partage/index-%s.jpg' % lg, 'MLAIC · %s · MONTIRSPORTIF' % k, [ti])
