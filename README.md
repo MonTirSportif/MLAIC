@@ -18,8 +18,7 @@ feuille commune `https://pistol.montirsportif.com/css/mts-commun.css` chargée e
 `js/share.js`, `js/listen.js`), application installable (`sw.js`, `manifest.webmanifest`).
 
 - Pages : `index.html` (accueil : visuel « pistolet, poire à poudre, balles, capsules et cible » dessiné en SVG, la MLAIC, ce qui arrive, la poudre noire),
-  `plan-du-site.html` (le sommaire du site, exigé par la charte), `a-propos.html` (avec le tableau de l’activité des sites,
-  obligatoire dès la création), `404.html`, `offline.html`.
+  `plan-du-site.html` (le sommaire du site, exigé par la charte), `a-propos.html`, `404.html`, `offline.html`.
 - `comptage-des-points.html` (schémas compris) est construit par `python3 outils/comptage.py`, à partir de l’en-tête et du pied de `epreuves.html`.
 - Couleur du site : vert bronze — identité #6B7A2A, textes et liens #556B2F, mode sombre #A3B550 (définie dans `pistol/css/mts-commun.css`).
 - Images propres au site (picto, favicon, icônes d’application, image de partage) : `python3 outils/images.py .`
