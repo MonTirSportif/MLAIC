@@ -110,6 +110,11 @@ def outils(t, l):
         return s.replace("GUIDE+'/mon-espace.html", "GUIDE+'/" + l + "/mon-espace.html")
     return re.sub(r'<script\b.*?</script>', un, t, flags=re.S)
 
+def hors_index(s):
+    """Traductions hors de Google (décision du 26 décembre 2026) : elles restent en ligne, mais portent « noindex » et n'entrent pas dans sitemap.xml."""
+    if re.search(r'<meta[^>]*name="robots"', s): return s
+    return re.sub(r'(<meta charset="?[^>]*>)', r'\1<meta name="robots" content="noindex, follow">', s, count=1, flags=re.I)
+
 def page(p, l):
     t = open(p, encoding='utf-8').read()
     t = re.sub(r' · <a href="https://pistol\.montirsportif\.com/bensport\.html"[^>]*>bensport</a>', '', t)
@@ -125,7 +130,7 @@ def page(p, l):
     t = re.sub(r'https://(%s)\.montirsportif\.com/(?=["#]|(?:mentions-legales|confidentialite|a-propos|epreuves)\.html)' % '|'.join(x for x in TRADUITS if x != 'mlaic'), r'https://\1.montirsportif.com/%s/' % l, t)
     t = re.sub(r'(<script src="\.\./js/share\.js)', '<script src="../js/i18n-%s.js?v=%s"></script>\n\\1' % (l, VER), t, count=1)
     t = t.replace('data-base=""', 'data-base="../" data-index="js/search-index-%s.js"' % l)
-    return t
+    return hors_index(t)
 
 UTR = """/* Interface du site MLAIC (%s) — fichier écrit par outils/traduire.py : ne pas le modifier à la main. */
 (function () {
@@ -181,8 +186,7 @@ def main():
     s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for p in PAGES:
         if p == 'offline.html': continue
-        alt = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, url(l, p)) for l in ['fr'] + LG)
-        for l in ['fr'] + LG: s += '  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n' % (url(l, p), dates.get('' if p == 'index.html' else p, ''), alt)
+        s += '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (url('fr', p), dates.get('' if p == 'index.html' else p, ''))
     ec('sitemap.xml', s + '</urlset>\n')
     print('Pages écrites :', len(LG) * len(PAGES))
 
